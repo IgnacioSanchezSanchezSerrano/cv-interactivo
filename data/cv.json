@@ -1,0 +1,572 @@
+{
+  "es": {
+    "persona": {
+      "nombre": "Ignacio Sánchez Sánchez",
+      "titular": "Dirección & Gestión de Empresas Digitales + Título Superior en Data Science",
+      "subtitulo": "El puente entre la analítica avanzada de datos, la visión financiera y la comunicación con personas",
+      "acerca_de": "Estudiante motivado con gran capacidad de aprendizaje y ganas de adquirir experiencia profesional. Me caracterizo por mi responsabilidad, creatividad y buenas habilidades interpersonales.",
+      "contacto": {
+        "telefono": "+34 618079304",
+        "email": "ssnachetess@gmail.com",
+        "linkedin": "[COMPLETAR: Enlace a LinkedIn]",
+        "linkedin_url": "https://linkedin.com",
+        "github": "[COMPLETAR: Enlace a GitHub / Portfolio]",
+        "ubicacion": "Madrid, España",
+        "disponibilidad": "Incorporación según convenio / prácticas [COMPLETAR]"
+      },
+      "foto": "assets/img/profile.jpg"
+    },
+    "capacidades": [
+      {
+        "id": "data-ai-business",
+        "pista_zona": "bandeja",
+        "coordenadas": { "x": 75, "y": 35 },
+        "icono": "cpu",
+        "titulo": "Traducir datos complejos e IA en soluciones de negocio reales",
+        "pregunta_problema": "¿Necesitas a alguien que entienda de datos e Inteligencia Artificial pero que hable el lenguaje de negocio?",
+        "propuesta_valor": "No me quedo en la teoría matemática: sé procesar, limpiar y analizar datos y aplicar soluciones basadas en IA enfocadas a resolver retos operativos y estratégicos de empresas.",
+        "cifra_destacada": "6 meses en consultoría tecnológica de Data & IA",
+        "etiquetas": ["Data Science", "Inteligencia Artificial", "Digital Business", "Consultoría Tech"],
+        "pruebas": [
+          {
+            "tipo": "experiencia",
+            "entidad": "Atmira · Equipo de Data",
+            "rol": "Prácticas en Data & IA",
+            "periodo": "6 meses",
+            "descripcion": "Participación activa en proyectos de consultoría tecnológica en datos e IA: tratamiento, limpieza y análisis de datos, así como desarrollo de soluciones basadas en IA para clientes corporativos.",
+            "logro": "Aplicación de ciencia de datos avanzada a problemas de negocio en entorno de consultoría real."
+          },
+          {
+            "tipo": "formacion",
+            "entidad": "ESIC University",
+            "titulo": "Grado en Dirección y Gestión de Empresas (Digital Business) + Título Superior en Data Science",
+            "descripcion": "Formación integral que fusiona los fundamentos de gestión empresarial con las tecnologías y métodos analíticos más avanzados del mercado."
+          }
+        ]
+      },
+      {
+        "id": "financial-audit-rigor",
+        "pista_zona": "fondo_izq",
+        "coordenadas": { "x": 25, "y": 80 },
+        "icono": "shield-check",
+        "titulo": "Analizar datos financieros con lupa, rigor analítico y cero fallos",
+        "pregunta_problema": "¿Necesitas a alguien meticuloso que revise documentación, detecte discrepancias y no se le escape un número?",
+        "propuesta_valor": "Aporto atención al detalle quirúrgica, organización documental y capacidad para estructurar y validar información financiera crítica bajo la exigencia de auditorías reales.",
+        "cifra_destacada": "2 ejercicios consecutivos auditando estados financieros",
+        "etiquetas": ["Auditoría", "Análisis Financiero", "Rigor Analítico", "Atención al Detalle"],
+        "pruebas": [
+          {
+            "tipo": "experiencia",
+            "entidad": "Capital Auditors SL",
+            "rol": "Trabajador en Prácticas (Auditoría y Contabilidad)",
+            "periodo": "2023 - 2024 (2 meses cada año)",
+            "descripcion": "Revisión sistemática de documentación contable y financiera, organización de informes de auditoría y apoyo directo al análisis de balances y datos financieros de compañías.",
+            "logro": "Consolidación de rigor metodológico, confidencialidad, responsabilidad profesional y detección de anomalías."
+          }
+        ]
+      },
+      {
+        "id": "leadership-coaching-communication",
+        "pista_zona": "red_der",
+        "coordenadas": { "x": 75, "y": 18 },
+        "icono": "users",
+        "titulo": "Liderar personas, comunicar conceptos complejos y mantener la energía alta",
+        "pregunta_problema": "¿Necesitas a alguien que no solo trabaje con pantallas, sino que sepa conectar con clientes, motivar y comunicar con claridad?",
+        "propuesta_valor": "Tengo más de 3 años de experiencia en pista gestionando personas de todas las edades y niveles. Sé traducir conceptos técnicos a lenguaje llano, generar confianza inmediata y sostener dinámicas de alto rendimiento.",
+        "cifra_destacada": "+3 años formando a alumnos de todas las edades",
+        "etiquetas": ["Liderazgo", "Comunicación", "Inteligencia Interpersonal", "Coaching"],
+        "pruebas": [
+          {
+            "tipo": "experiencia",
+            "entidad": "Colegio Santa María de los Rosales",
+            "rol": "Profesor de Pádel",
+            "periodo": "2023 - 2025 (Trabajo actual)",
+            "descripcion": "Impartición de clases a alumnos de todas las edades y niveles. Transmisión clara de la técnica, fomento de la motivación constante y creación de un ambiente dinámico y de superación.",
+            "logro": "Mejora demostrable en la autoconfianza y rendimiento de los alumnos mediante feedback pedagógico positivo y adaptado a cada perfil."
+          },
+          {
+            "tipo": "habilidad",
+            "entidad": "Habilidades Interpersonales Validadas",
+            "titulo": "Liderazgo, empatía y comunicación bidireccional",
+            "descripcion": "Capacidad contrastada para dinamizar grupos, mediar en situaciones de frustración y transmitir entusiasmo genuino."
+          }
+        ]
+      },
+      {
+        "id": "international-adaptability",
+        "pista_zona": "cristal_der",
+        "coordenadas": { "x": 80, "y": 80 },
+        "icono": "globe",
+        "titulo": "Adaptarse a entornos multiculturales, dinámicos e internacionales",
+        "pregunta_problema": "¿Tu equipo o tus clientes son internacionales y necesitas a alguien con mentalidad global y rápida aclimatación?",
+        "propuesta_valor": "He salido de mi zona de confort para formarme en el corazón de Europa (Bruselas), adaptándome a nuevos métodos educativos, equipos internacionales y contextos de trabajo diversos.",
+        "cifra_destacada": "Experiencia Erasmus en la capital europea (Bruselas)",
+        "etiquetas": ["Mentalidad Global", "Adaptabilidad", "Movilidad Internacional", "Negocios Digitales"],
+        "pruebas": [
+          {
+            "tipo": "formacion",
+            "entidad": "ICHEC Brussels Management School (Bélgica)",
+            "titulo": "Estudiante de Erasmus - Grado en Dirección y Gestión de Empresas en el ámbito digital",
+            "descripcion": "Inmersión académica internacional en una de las escuelas de negocios más reconocidas de Bruselas, colaborando con perfiles de múltiples nacionalidades en proyectos de Digital Business."
+          },
+          {
+            "tipo": "habilidad",
+            "entidad": "Adaptabilidad y Flexibilidad",
+            "titulo": "Resiliencia ante el cambio",
+            "descripcion": "Facilidad para integrarse en dinámicas de trabajo desconocidas, nuevos marcos culturales e idiomas."
+          }
+        ]
+      },
+      {
+        "id": "hybrid-execution-versatility",
+        "pista_zona": "centro",
+        "coordenadas": { "x": 50, "y": 50 },
+        "icono": "zap",
+        "titulo": "Unir estrategia digital con ejecución técnica de extremo a extremo",
+        "pregunta_problema": "¿Estás harto de perfiles que solo saben de código o que solo saben de PowerPoint?",
+        "propuesta_valor": "Soy el perfil híbrido que une ambas orillas: entiendo el modelo de negocio, las cuentas de resultados y la estrategia comercial, pero también sé cómo funciona la tubería de datos y las herramientas de IA por dentro.",
+        "cifra_destacada": "Doble vertiente: Digital Business + Data Science",
+        "etiquetas": ["Perfil Híbrido", "Estrategia Digital", "Resolución de Problemas", "Visión 360°"],
+        "pruebas": [
+          {
+            "tipo": "educacion",
+            "entidad": "ESIC University",
+            "titulo": "Grado en Dirección y Gestión de Empresas (Digital Business) + Título Superior en Data Science",
+            "descripcion": "Plan de estudios diseñado para formar líderes capaces de transformar empresas tradicionales mediante la digitalización y el análisis masivo de datos."
+          },
+          {
+            "tipo": "experiencia_cruzada",
+            "entidad": "Trayectoria Multidisciplinar",
+            "titulo": "De la auditoría a la consultoría tecnológica y la gestión deportiva",
+            "descripcion": "Capital Auditors (finanzas), Atmira (tecnología/IA) y Santa María de los Rosales (gestión de personas). Ningún reto me resulta ajeno."
+          }
+        ]
+      },
+      {
+        "id": "learning-speed-grit",
+        "pista_zona": "doble_pared",
+        "coordenadas": { "x": 25, "y": 25 },
+        "icono": "flame",
+        "titulo": "Aprender a velocidad récord y resolver problemas bajo presión",
+        "pregunta_problema": "¿Tienes un proyecto contrarreloj donde hay que asimilar herramientas nuevas sin tiempo que perder?",
+        "propuesta_valor": "He compaginado de forma ininterrumpida una doble titulación universitaria de alta exigencia técnica con empleos y prácticas reales continuadas desde 2023, entregando resultados en cada frente.",
+        "cifra_destacada": "100% compaginando estudios técnicos de alto nivel con trabajo y prácticas",
+        "etiquetas": ["Resistencia", "Resolución de Problemas", "Curva de Aprendizaje Acelerada", "Trabajo en Equipo"],
+        "pruebas": [
+          {
+            "tipo": "trayectoria",
+            "entidad": "Simultaneidad y Compromiso",
+            "titulo": "Gestión del tiempo y alto rendimiento",
+            "descripcion": "Durante 2023-2025 he compaginado la docencia regular de pádel, las prácticas en consultoría de IA (Atmira), la auditoría financiera (Capital Auditors) y el intercambio en Bruselas (ICHEC), manteniendo la excelencia académica."
+          }
+        ]
+      }
+    ],
+    "experiencia": [
+      {
+        "id": "atmira",
+        "puesto": "Prácticas en Data & IA",
+        "empresa": "Atmira · Equipo de Data",
+        "periodo": "6 meses",
+        "fecha_inicio": "2024",
+        "fecha_fin": "2024",
+        "tipo": "Prácticas profesionales",
+        "resumen": "Participé en proyectos reales de consultoría en datos e inteligencia artificial, trabajando en la cadena completa de valor de datos.",
+        "responsabilidades": [
+          "Tratamiento, depuración y limpieza de datos estructurados y no estructurados.",
+          "Análisis exploratorio y modelado analítico para la toma de decisiones.",
+          "Desarrollo e implementación de soluciones y casos de uso basados en Inteligencia Artificial.",
+          "Aplicación práctica de conocimientos de Data Science en entornos corporativos exigentes."
+        ],
+        "capacidades_relacionadas": ["data-ai-business", "hybrid-execution-versatility", "learning-speed-grit"]
+      },
+      {
+        "id": "capital-auditors",
+        "puesto": "Trabajador en Prácticas (Auditoría y Contabilidad)",
+        "empresa": "Capital Auditors SL",
+        "periodo": "2023 - 2024 (2 meses cada año)",
+        "fecha_inicio": "2023",
+        "fecha_fin": "2024",
+        "tipo": "Prácticas de verano / profesionales",
+        "resumen": "Inmersión práctica de dos años consecutivos en el funcionamiento interno de una firma de auditoría y contabilidad profesional.",
+        "responsabilidades": [
+          "Revisión, cotejo y validación de documentación contable y fiscal.",
+          "Organización, redacción y estructuración de informes técnicos de auditoría.",
+          "Apoyo analítico en el procesamiento y revisión de datos financieros y balances.",
+          "Desarrollo de rigor metodológico, máxima atención al detalle y discreción profesional."
+        ],
+        "capacidades_relacionadas": ["financial-audit-rigor", "hybrid-execution-versatility", "learning-speed-grit"]
+      },
+      {
+        "id": "rosales-padel",
+        "puesto": "Profesor de Pádel",
+        "empresa": "Colegio Santa María de los Rosales",
+        "periodo": "2023 - 2025 (Trabajo actual)",
+        "fecha_inicio": "2023",
+        "fecha_fin": "Actualidad",
+        "tipo": "Docencia deportiva y liderazgo",
+        "resumen": "+3 años de experiencia impartiendo clases técnicas y tácticas a alumnos de todas las edades y niveles competitivos.",
+        "responsabilidades": [
+          "Transmisión clara, sintética y didáctica de técnicas deportivas complejas.",
+          "Fomento del compromiso, motivación constante y superación personal en pista.",
+          "Creación de dinámicas grupales dinámicas, colaborativas y de alta energía.",
+          "Adaptación pedagógica a perfiles infantiles, juveniles y adultos fomentando el disfrute y la autoconfianza."
+        ],
+        "capacidades_relacionadas": ["leadership-coaching-communication", "learning-speed-grit"]
+      }
+    ],
+    "educacion": [
+      {
+        "id": "esic",
+        "institucion": "ESIC University",
+        "titulacion": "Grado en Dirección y Gestión de Empresas en el ámbito digital (Digital Business) y Título Superior en Data Science",
+        "periodo": "En curso [COMPLETAR: 2021 - 2025]",
+        "ubicacion": "Madrid, España",
+        "destacado": "Doble formación oficial que une la dirección estratégica empresarial con la ciencia de datos aplicada.",
+        "capacidades_relacionadas": ["data-ai-business", "hybrid-execution-versatility"]
+      },
+      {
+        "id": "ichec",
+        "institucion": "ICHEC Brussels Management School",
+        "titulacion": "Estudiante de Erasmus en Bruselas (Grado en Dirección y Gestión de Empresas en el ámbito digital)",
+        "periodo": "Estancia Erasmus [COMPLETAR fechas exactas]",
+        "ubicacion": "Bruselas, Bélgica",
+        "destacado": "Inmersión internacional en gestión de empresas digitales en entorno multicultural europeo.",
+        "capacidades_relacionadas": ["international-adaptability", "learning-speed-grit"]
+      }
+    ],
+    "habilidades": {
+      "interpersonales": [
+        { "nombre": "Liderazgo", "descripcion": "Capacidad para inspirar, orientar y sacar lo mejor de cada miembro del equipo." },
+        { "nombre": "Comunicación", "descripcion": "Claridad para exponer ideas complejas ante perfiles técnicos y no técnicos." },
+        { "nombre": "Adaptabilidad", "descripcion": "Aclimatación inmediata a nuevas tecnologías, culturas y entornos profesionales." },
+        { "nombre": "Resolución de problemas", "descripcion": "Pensamiento crítico y pragmatismo para hallar soluciones donde otros ven bloqueos." },
+        { "nombre": "Trabajo en equipo", "descripcion": "Colaboración activa, escucha y fomento de un clima de confianza." }
+      ],
+      "tecnicas_y_negocio": [
+        { "nombre": "Data Science & IA", "detalle": "Limpieza, tratamiento de datos y soluciones basadas en IA aplicada a negocio." },
+        { "nombre": "Digital Business Strategy", "detalle": "Estrategias de modelos de negocio digitales y transformación tecnológica." },
+        { "nombre": "Auditoría & Finanzas", "detalle": "Revisión documental, estados contables y análisis de datos financieros." },
+        { "nombre": "Metodología y Coaching", "detalle": "Pedagogía deportiva y dinámicas de grupo aplicadas al rendimiento." }
+      ]
+    },
+    "idiomas": [
+      { "idioma": "Español", "nivel": "Nativo" },
+      { "idioma": "Inglés", "nivel": "[COMPLETAR: Nivel de inglés (ej. C1 / B2 Erasmus ICHEC)]" },
+      { "idioma": "Francés", "nivel": "[COMPLETAR: Francés si aplica por Bruselas]" }
+    ],
+    "ui": {
+      "recruiter_mode_btn": "⚡ Modo Reclutador (30s)",
+      "interactive_mode_btn": "🎾 Modo Pista Táctica",
+      "print_btn": "Descargar CV en PDF",
+      "contact_btn": "¿Hablamos?",
+      "court_badge": "SISTEMA DE TELEMETRÍA TÁCTICA v2.0",
+      "court_subtitle": "Haz clic en una zona o arrastra la pelota para descubrir para qué te sirvo",
+      "proof_panel_title": "ESTO ES PARA LO QUE TE SIRVO",
+      "proof_panel_badge": "INFORME DE RENDIMIENTO & PRUEBAS",
+      "cifra_label": "Cifra / Logro destacado:",
+      "pruebas_label": "Pruebas acreditadas en el CV:",
+      "filtro_label": "Filtro rápido por necesidad del reclutador:",
+      "filtros": [
+        { "id": "all", "label": "Ver todo" },
+        { "id": "data-ai-business", "label": "🤖 IA & Data Science" },
+        { "id": "financial-audit-rigor", "label": "📊 Auditoría & Finanzas" },
+        { "id": "leadership-coaching-communication", "label": "🎾 Liderazgo & Personas" },
+        { "id": "international-adaptability", "label": "🌍 Internacional" },
+        { "id": "hybrid-execution-versatility", "label": "⚡ Perfil Híbrido" }
+      ],
+      "easter_egg_title": "¡SECRETO DESBLOQUEADO!",
+      "close": "Cerrar",
+      "quick_contact_title": "¿Tienes un reto en tu empresa?",
+      "quick_contact_sub": "En pista o en consultoría, la clave es anticipar la jugada y ejecutar con precisión. Hablemos:",
+      "tel_label": "Teléfono directo",
+      "email_label": "Correo electrónico",
+      "linkedin_label": "Perfil en LinkedIn"
+    }
+  },
+  "en": {
+    "persona": {
+      "nombre": "Ignacio Sánchez Sánchez",
+      "titular": "Digital Business Management Degree + Higher Certificate in Data Science",
+      "subtitulo": "The bridge connecting advanced data analytics, financial precision, and human leadership",
+      "acerca_de": "Motivated university student with rapid learning agility and strong drive to deliver real-world business value. Defined by high accountability, creative problem-solving, and sharp interpersonal intelligence.",
+      "contacto": {
+        "telefono": "+34 618079304",
+        "email": "ssnachetess@gmail.com",
+        "linkedin": "[COMPLETAR: Enlace a LinkedIn]",
+        "linkedin_url": "https://linkedin.com",
+        "github": "[COMPLETAR: Enlace a GitHub / Portfolio]",
+        "ubicacion": "Madrid, Spain",
+        "disponibilidad": "Internship agreement / immediate availability [COMPLETAR]"
+      },
+      "foto": "assets/img/profile.jpg"
+    },
+    "capacidades": [
+      {
+        "id": "data-ai-business",
+        "pista_zona": "bandeja",
+        "coordenadas": { "x": 75, "y": 35 },
+        "icono": "cpu",
+        "titulo": "Translate complex data and AI into real business solutions",
+        "pregunta_problema": "Do you need someone who masters Data and AI but also speaks the language of business?",
+        "propuesta_valor": "I bridge the gap between theoretical algorithms and business outcomes: cleaning, modeling data and deploying AI solutions that drive real operational and strategic impact.",
+        "cifra_destacada": "6 months in tech consulting (Data & AI)",
+        "etiquetas": ["Data Science", "Artificial Intelligence", "Digital Business", "Tech Consulting"],
+        "pruebas": [
+          {
+            "tipo": "experience",
+            "entidad": "Atmira · Data & AI Team",
+            "rol": "Data & AI Intern",
+            "periodo": "6 months",
+            "descripcion": "Active participation in corporate technology consulting projects: data cleaning, exploratory analysis, and building AI-driven solutions for real-world enterprise clients.",
+            "logro": "Applied advanced data science to corporate business challenges in an enterprise consulting setting."
+          },
+          {
+            "tipo": "education",
+            "entidad": "ESIC University",
+            "titulo": "Degree in Digital Business Management + Higher Certificate in Data Science",
+            "descripcion": "Rigorous program combining strategic business management with cutting-edge analytical and machine learning methods."
+          }
+        ]
+      },
+      {
+        "id": "financial-audit-rigor",
+        "pista_zona": "fondo_izq",
+        "coordenadas": { "x": 25, "y": 80 },
+        "icono": "shield-check",
+        "titulo": "Analyze financial data with surgical accuracy and zero errors",
+        "pregunta_problema": "Do you need a meticulous mind to audit documents, detect discrepancies, and safeguard numbers?",
+        "propuesta_valor": "I deliver audit-grade attention to detail, structured documentation, and financial data analysis under strict corporate standards.",
+        "cifra_destacada": "2 consecutive years auditing financial statements",
+        "etiquetas": ["Audit", "Financial Analysis", "Rigor", "Attention to Detail"],
+        "pruebas": [
+          {
+            "tipo": "experience",
+            "entidad": "Capital Auditors SL",
+            "rol": "Audit & Accounting Intern",
+            "periodo": "2023 - 2024 (2 months each year)",
+            "descripcion": "Systematic review of accounting and fiscal records, organizing technical audit reports, and supporting balance sheet and financial data analysis.",
+            "logro": "Proven consistency in precision, professional ethics, confidentiality, and irregularity detection."
+          }
+        ]
+      },
+      {
+        "id": "leadership-coaching-communication",
+        "pista_zona": "red_der",
+        "coordenadas": { "x": 75, "y": 18 },
+        "icono": "users",
+        "titulo": "Lead people, communicate complex ideas, and elevate team energy",
+        "pregunta_problema": "Do you need someone who doesn't just stare at monitors, but connects with clients and motivates teams?",
+        "propuesta_valor": "With 3+ years coaching on court across all age groups and skill levels, I turn complex concepts into actionable feedback, build immediate rapport, and foster a winning team dynamic.",
+        "cifra_destacada": "+3 years coaching students across all levels",
+        "etiquetas": ["Leadership", "Communication", "Interpersonal Skills", "Coaching"],
+        "pruebas": [
+          {
+            "tipo": "experience",
+            "entidad": "Colegio Santa María de los Rosales",
+            "rol": "Padel Coach / Instructor",
+            "periodo": "2023 - 2025 (Current)",
+            "descripcion": "Delivering high-energy tactical and technical padel instruction. Clear technical communication, continuous motivation, and instilling high-performance confidence in players.",
+            "logro": "Measurable boost in student confidence and game performance through targeted coaching."
+          },
+          {
+            "tipo": "skill",
+            "entidad": "Demonstrated Interpersonal Skills",
+            "titulo": "Leadership, empathy, and active listening",
+            "descripcion": "Proven ability to guide groups, resolve friction, and inspire collective enthusiasm."
+          }
+        ]
+      },
+      {
+        "id": "international-adaptability",
+        "pista_zona": "cristal_der",
+        "coordenadas": { "x": 80, "y": 80 },
+        "icono": "globe",
+        "titulo": "Thrive in multicultural, fast-paced and international environments",
+        "pregunta_problema": "Are your operations global, requiring someone with an international mindset and fast onboarding?",
+        "propuesta_valor": "Stepping out of my comfort zone to study in Brussels (the heart of Europe), adapting seamlessly to diverse academic frameworks and international project teams.",
+        "cifra_destacada": "Erasmus academic immersion in Brussels (ICHEC)",
+        "etiquetas": ["Global Mindset", "Adaptability", "International Mobility", "Digital Business"],
+        "pruebas": [
+          {
+            "tipo": "education",
+            "entidad": "ICHEC Brussels Management School (Belgium)",
+            "titulo": "Erasmus Exchange Student - Digital Business Degree",
+            "descripcion": "Academic immersion in one of Brussels' premier business institutions, collaborating on international teams in digital business strategies."
+          },
+          {
+            "tipo": "skill",
+            "entidad": "Adaptability & Resilience",
+            "titulo": "Agile culture integration",
+            "descripcion": "Smooth integration into unfamiliar workflows, cultural frameworks, and languages."
+          }
+        ]
+      },
+      {
+        "id": "hybrid-execution-versatility",
+        "pista_zona": "centro",
+        "coordenadas": { "x": 50, "y": 50 },
+        "icono": "zap",
+        "titulo": "Bridge digital strategy with end-to-end technical execution",
+        "pregunta_problema": "Tired of profiles that only understand code or only understand PowerPoint presentations?",
+        "propuesta_valor": "I combine both domains: I understand business models, P&L statements, and product strategy, while also understanding data pipelines and AI architecture under the hood.",
+        "cifra_destacada": "Dual specialization: Digital Business + Data Science",
+        "etiquetas": ["Hybrid Profile", "Digital Strategy", "Problem Solving", "360 Vision"],
+        "pruebas": [
+          {
+            "tipo": "education",
+            "entidad": "ESIC University",
+            "titulo": "Digital Business Management Degree + Higher Certificate in Data Science",
+            "descripcion": "Curriculum engineered to train professionals capable of modernizing business through analytics and technology."
+          },
+          {
+            "tipo": "cross_experience",
+            "entidad": "Cross-Disciplinary Background",
+            "titulo": "From financial audit to tech consulting and sports coaching",
+            "descripcion": "Capital Auditors (finance), Atmira (technology/AI), and Santa María de los Rosales (human coaching)."
+          }
+        ]
+      },
+      {
+        "id": "learning-speed-grit",
+        "pista_zona": "doble_pared",
+        "coordenadas": { "x": 25, "y": 25 },
+        "icono": "flame",
+        "titulo": "Learn at lightning speed and execute under tight deadlines",
+        "pregunta_problema": "Got a high-stakes project requiring someone to master new tools overnight without stalling?",
+        "propuesta_valor": "Continuously juggling a dual high-rigor technical university degree with concurrent professional internships and coaching commitments since 2023, consistently delivering top results.",
+        "cifra_destacada": "100% track record balancing rigorous academics with work and internships",
+        "etiquetas": ["Grit", "Problem Solving", "Rapid Learning Curve", "Team Player"],
+        "pruebas": [
+          {
+            "tipo": "track_record",
+            "entidad": "High-Performance Time Management",
+            "titulo": "Commitment and resilience",
+            "descripcion": "Balancing continuous coaching duties, AI consulting internships at Atmira, financial audits at Capital Auditors, and exchange studies in Brussels with academic excellence."
+          }
+        ]
+      }
+    ],
+    "experiencia": [
+      {
+        "id": "atmira",
+        "puesto": "Data & AI Intern",
+        "empresa": "Atmira · Data & AI Team",
+        "periodo": "6 months",
+        "fecha_inicio": "2024",
+        "fecha_fin": "2024",
+        "tipo": "Professional Internship",
+        "resumen": "Participated in client-facing consulting projects across the full data and AI value chain.",
+        "responsabilidades": [
+          "Data cleansing, wrangling and preprocessing on structured and unstructured datasets.",
+          "Exploratory analytics and model evaluation for executive decision-making.",
+          "Building and testing AI-powered solutions applied to real business cases.",
+          "Deploying Data Science techniques in demanding enterprise consulting workflows."
+        ],
+        "capacidades_relacionadas": ["data-ai-business", "hybrid-execution-versatility", "learning-speed-grit"]
+      },
+      {
+        "id": "capital-auditors",
+        "puesto": "Audit & Accounting Intern",
+        "empresa": "Capital Auditors SL",
+        "periodo": "2023 - 2024 (2 months each year)",
+        "fecha_inicio": "2023",
+        "fecha_fin": "2024",
+        "tipo": "Summer / Professional Internship",
+        "resumen": "Two consecutive years supporting core workflows in an established accounting and financial audit firm.",
+        "responsabilidades": [
+          "Cross-checking, reconciling and reviewing corporate accounting records.",
+          "Drafting and assembling structured technical audit documentation.",
+          "Assisting analytical workflows in balance sheet reviews and financial ratios.",
+          "Honing thorough attention to detail, confidentiality and high team reliability."
+        ],
+        "capacidades_relacionadas": ["financial-audit-rigor", "hybrid-execution-versatility", "learning-speed-grit"]
+      },
+      {
+        "id": "rosales-padel",
+        "puesto": "Padel Coach & Instructor",
+        "empresa": "Colegio Santa María de los Rosales",
+        "periodo": "2023 - 2025 (Current)",
+        "fecha_inicio": "2023",
+        "fecha_fin": "Current",
+        "tipo": "Sports Coaching & Leadership",
+        "resumen": "+3 years delivering technical and tactical padel coaching for students across all ages and competitive tiers.",
+        "responsabilidades": [
+          "Clear, concise, and structured pedagogical breakdown of complex sports mechanics.",
+          "Sustaining high motivation, grit, and personal development on the court.",
+          "Leading collaborative, dynamic, and high-energy group training sessions.",
+          "Tailoring coaching style to juniors, teens, and adults to maximize self-confidence and enjoyment."
+        ],
+        "capacidades_relacionadas": ["leadership-coaching-communication", "learning-speed-grit"]
+      }
+    ],
+    "educacion": [
+      {
+        "id": "esic",
+        "institucion": "ESIC University",
+        "titulacion": "Degree in Digital Business Management + Higher Certificate in Data Science",
+        "periodo": "In progress [COMPLETAR: 2021 - 2025]",
+        "ubicacion": "Madrid, Spain",
+        "destacado": "Official dual qualification merging strategic enterprise leadership with applied data science.",
+        "capacidades_relacionadas": ["data-ai-business", "hybrid-execution-versatility"]
+      },
+      {
+        "id": "ichec",
+        "institucion": "ICHEC Brussels Management School",
+        "titulacion": "Erasmus Exchange in Brussels (Digital Business Degree)",
+        "periodo": "Erasmus Exchange [COMPLETAR exact dates]",
+        "ubicacion": "Brussels, Belgium",
+        "destacado": "International immersion in digital enterprise management in a multicultural European capital.",
+        "capacidades_relacionadas": ["international-adaptability", "learning-speed-grit"]
+      }
+    ],
+    "habilidades": {
+      "interpersonales": [
+        { "nombre": "Leadership", "descripcion": "Ability to guide, inspire and draw out the best in team members." },
+        { "nombre": "Communication", "descripcion": "Crisp clarity when explaining technical insights to non-technical stakeholders." },
+        { "nombre": "Adaptability", "descripcion": "Swift onboarding to unfamiliar technology stacks, teams, and cultures." },
+        { "nombre": "Problem Solving", "descripcion": "Pragmatic and analytical mindset to unlock bottlenecks quickly." },
+        { "nombre": "Teamwork", "descripcion": "Active collaboration, empathy, and cultivating a high-trust work environment." }
+      ],
+      "tecnicas_y_negocio": [
+        { "nombre": "Data Science & AI", "detalle": "Data preprocessing, predictive models, and applied AI in corporate settings." },
+        { "nombre": "Digital Business Strategy", "detalle": "Digital transformation, tech-enabled business models, and innovation." },
+        { "nombre": "Audit & Financial Analysis", "detalle": "Document audit, balance sheet reconciliation, and financial data analysis." },
+        { "nombre": "Coaching & Methodology", "detalle": "Pedagogy, team dynamics, and high-performance motivation." }
+      ]
+    },
+    "idiomas": [
+      { "idioma": "Spanish", "nivel": "Native" },
+      { "idioma": "English", "nivel": "[COMPLETAR: English level (e.g., C1 / B2 Erasmus ICHEC)]" },
+      { "idioma": "French", "nivel": "[COMPLETAR: French if applicable from Brussels]" }
+    ],
+    "ui": {
+      "recruiter_mode_btn": "⚡ Recruiter Fast Mode (30s)",
+      "interactive_mode_btn": "🎾 Tactical Court Mode",
+      "print_btn": "Download CV as PDF",
+      "contact_btn": "Let's Talk",
+      "court_badge": "TACTICAL TELEMETRY SYSTEM v2.0",
+      "court_subtitle": "Click any zone or drag the ball to see how I can solve your problems",
+      "proof_panel_title": "THIS IS HOW I CAN HELP YOU",
+      "proof_panel_badge": "PERFORMANCE & EVIDENCE REPORT",
+      "cifra_label": "Key metric / highlight:",
+      "pruebas_label": "CV-certified proof:",
+      "filtro_label": "Quick filter by recruiter need:",
+      "filtros": [
+        { "id": "all", "label": "Show All" },
+        { "id": "data-ai-business", "label": "🤖 AI & Data Science" },
+        { "id": "financial-audit-rigor", "label": "📊 Audit & Finance" },
+        { "id": "leadership-coaching-communication", "label": "🎾 Leadership & Coaching" },
+        { "id": "international-adaptability", "label": "🌍 International" },
+        { "id": "hybrid-execution-versatility", "label": "⚡ Hybrid Profile" }
+      ],
+      "easter_egg_title": "SECRET UNLOCKED!",
+      "close": "Close",
+      "quick_contact_title": "Got a tough challenge in your company?",
+      "quick_contact_sub": "On the court or in corporate consulting, success is anticipating the play and executing with precision. Let's talk:",
+      "tel_label": "Direct Phone",
+      "email_label": "Email Address",
+      "linkedin_label": "LinkedIn Profile"
+    }
+  }
+}

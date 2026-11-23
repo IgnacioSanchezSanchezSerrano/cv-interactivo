@@ -1,0 +1,13 @@
+# Archivos de agente y logs internos
+brain/
+
+# Archivos temporales y de pruebas visuales
+test-*.png
+preview-interactive-cv*.png
+*.docx
+test-runner.mjs
+
+# Entornos y SO
+.DS_Store
+Thumbs.db
+node_modules/

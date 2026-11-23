@@ -1,0 +1,1546 @@
+/* ==========================================================================
+   MATCH POINT — TACTICAL COURT ANALYZER
+   CV Interactivo de Ignacio Sánchez Sánchez
+   ========================================================================== */
+
+:root {
+  /* Paleta Artística Principal */
+  --bg-primary: #070b14;
+  --bg-secondary: #0c1424;
+  --bg-card: rgba(14, 23, 42, 0.85);
+  --bg-card-hover: rgba(20, 33, 61, 0.95);
+  
+  /* Acentos Deportivos & Analíticos */
+  --accent-volt: #ccff00;       /* Pelota de pádel neon / High energy */
+  --accent-volt-glow: rgba(204, 255, 0, 0.35);
+  --accent-blue: #00d2ff;       /* Cian técnico / Telemetría */
+  --accent-blue-deep: #0051ff;  /* Azul pista reglamentaria */
+  --accent-court: #11284d;      /* Césped azul pádel */
+  --accent-court-line: rgba(255, 255, 255, 0.85);
+  
+  /* Textos y Bordes */
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+  --border-subtle: rgba(56, 189, 248, 0.15);
+  --border-active: rgba(204, 255, 0, 0.6);
+  
+  /* Tipografías */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Elevación y Transiciones */
+  --shadow-court: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 50px -10px rgba(0, 81, 255, 0.25);
+  --transition-smooth: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset y Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle at 50% 20%, #101d36 0%, var(--bg-primary) 70%);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   CABECERA PRINCIPAL (NAVBAR SUPERIOR)
+   ========================================================================== */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.5rem;
+  background: rgba(7, 11, 20, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brand-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-volt);
+  box-shadow: 0 0 15px var(--accent-volt-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+  color: var(--accent-volt);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.brand-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(204, 255, 0, 0.6);
+}
+
+.brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  background: rgba(204, 255, 0, 0.12);
+  color: var(--accent-volt);
+  border: 1px solid rgba(204, 255, 0, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brand-title {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  max-width: 420px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Botones con estilo táctico */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+  user-select: none;
+}
+
+.btn-recruiter {
+  background: var(--accent-volt);
+  color: #070b14;
+  box-shadow: 0 0 16px var(--accent-volt-glow);
+  font-weight: 700;
+}
+
+.btn-recruiter:hover {
+  background: #d8ff33;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 22px rgba(204, 255, 0, 0.55);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  color: #fff;
+  border-color: var(--accent-blue);
+  background: rgba(0, 210, 255, 0.08);
+}
+
+.btn-icon.active {
+  color: var(--accent-volt);
+  border-color: var(--accent-volt);
+}
+
+.lang-toggle {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.65rem;
+}
+
+/* ==========================================================================
+   INTRODUCION CINEMÁTICA (HUD RADAR DE TALENTO)
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: #05080f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.intro-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: none !important;
+}
+
+.intro-hud {
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+
+.intro-radar-scanner {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 1.8rem;
+  border-radius: 50%;
+  border: 2px dashed rgba(56, 189, 248, 0.35);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 35px rgba(0, 81, 255, 0.2);
+}
+
+.intro-radar-scanner::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border-top: 2px solid var(--accent-volt);
+  animation: radarSpin 1.8s linear infinite;
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.intro-ball {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-volt);
+  box-shadow: 0 0 20px var(--accent-volt);
+  animation: ballPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes ballPulse {
+  0% { transform: scale(0.85); box-shadow: 0 0 10px var(--accent-volt); }
+  100% { transform: scale(1.15); box-shadow: 0 0 25px var(--accent-volt); }
+}
+
+.intro-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-blue);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 0.8rem;
+}
+
+.intro-title span {
+  color: var(--accent-volt);
+}
+
+.intro-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 2rem;
+  line-height: 1.5;
+}
+
+.intro-skip-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  padding: 0.65rem 1.6rem;
+  border-radius: 30px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.intro-skip-btn:hover {
+  background: rgba(204, 255, 0, 0.15);
+  border-color: var(--accent-volt);
+  color: var(--accent-volt);
+}
+
+/* ==========================================================================
+   MODO INTERACTIVO: COURT ANALYZER HERO & PISTA
+   ========================================================================== */
+.interactive-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem 3rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  gap: 1.5rem;
+}
+
+/* Barra de Instrucción y Telemetría */
+.telemetry-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(12, 20, 36, 0.65);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 0.85rem 1.4rem;
+  backdrop-filter: blur(8px);
+}
+
+.telemetry-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.telemetry-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-volt);
+  box-shadow: 0 0 10px var(--accent-volt);
+  animation: ballPulse 1s infinite alternate;
+}
+
+.telemetry-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.telemetry-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.quick-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  max-width: 100%;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.quick-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-smooth);
+}
+
+.filter-chip:hover {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: var(--accent-blue);
+  color: #fff;
+}
+
+.filter-chip.active {
+  background: rgba(204, 255, 0, 0.18);
+  border-color: var(--accent-volt);
+  color: var(--accent-volt);
+  box-shadow: 0 0 12px rgba(204, 255, 0, 0.2);
+}
+
+/* ==========================================================================
+   ESTRUCTURA DE LA PISTA Y ZONAS TÁCTICAS
+   ========================================================================== */
+.court-container-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.court-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  aspect-ratio: 16 / 9.2;
+  background: radial-gradient(circle at 50% 50%, #0d2854 0%, #06152d 75%, #030a17 100%);
+  border-radius: 20px;
+  border: 3px solid #1a3668;
+  box-shadow: var(--shadow-court);
+  overflow: hidden;
+  user-select: none;
+  cursor: crosshair;
+}
+
+/* Efecto de Pared de Cristal de Pádel */
+.court-glass-wall {
+  position: absolute;
+  inset: 0;
+  border: 8px solid rgba(0, 210, 255, 0.22);
+  border-radius: 17px;
+  pointer-events: none;
+  box-shadow: inset 0 0 35px rgba(0, 210, 255, 0.12);
+}
+
+.court-glass-wall::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+}
+
+/* Canvas para física de pelota, rebotes y estelas */
+#courtCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+/* Líneas tácticas de la pista (SVG overlay) */
+.court-markings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Zonas interactivas superpuestas */
+.tactical-zones-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.tactical-zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.zone-marker {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(10, 25, 52, 0.88);
+  border: 2px solid var(--accent-blue);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  transition: var(--transition-smooth);
+}
+
+.zone-marker::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1px dashed rgba(204, 255, 0, 0.4);
+  animation: radarSpin 8s linear infinite;
+}
+
+.zone-marker svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2;
+  color: var(--accent-blue);
+  transition: var(--transition-smooth);
+}
+
+.zone-label-card {
+  position: absolute;
+  top: 100%;
+  margin-top: 8px;
+  background: rgba(7, 13, 24, 0.94);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+  width: max-content;
+  max-width: 210px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  opacity: 0.88;
+  transition: var(--transition-smooth);
+}
+
+.tactical-zone.zone-bottom .zone-label-card {
+  top: auto;
+  bottom: 100%;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.zone-prob-title {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.zone-metric-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--accent-volt);
+  background: rgba(204, 255, 0, 0.1);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Hover y Activo en Zonas */
+.tactical-zone:hover,
+.tactical-zone:focus-visible,
+.tactical-zone.active {
+  transform: translate(-50%, -50%) scale(1.08);
+  outline: none;
+}
+
+.tactical-zone:hover .zone-marker,
+.tactical-zone.active .zone-marker {
+  border-color: var(--accent-volt);
+  background: #0f274a;
+  box-shadow: 0 0 30px rgba(204, 255, 0, 0.65);
+}
+
+.tactical-zone:hover .zone-marker svg,
+.tactical-zone.active .zone-marker svg {
+  color: var(--accent-volt);
+  transform: scale(1.15);
+}
+
+.tactical-zone:hover .zone-label-card,
+.tactical-zone.active .zone-label-card {
+  opacity: 1;
+  border-color: var(--accent-volt);
+  transform: translateY(2px);
+}
+
+/* Instrucción de juego en la pista */
+.court-instruction-tip {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(7, 12, 22, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.court-instruction-tip kbd {
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  color: #fff;
+}
+
+/* ==========================================================================
+   PANEL DE PRUEBAS ("ESTO ES PARA LO QUE TE SIRVO") - DRAWER LATERAL / MODAL
+   ========================================================================== */
+.proof-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 13, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 80;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.proof-drawer-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.proof-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 580px;
+  background: #090f1d;
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: -15px 0 50px rgba(0, 0, 0, 0.85);
+  z-index: 90;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.proof-drawer.active {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 1.4rem 1.6rem;
+  background: rgba(14, 23, 42, 0.7);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.drawer-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.drawer-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(0, 210, 255, 0.12);
+  color: var(--accent-blue);
+  border: 1px solid rgba(0, 210, 255, 0.3);
+  text-transform: uppercase;
+}
+
+.drawer-close-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.drawer-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.drawer-title-wrap h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.drawer-body {
+  padding: 1.6rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* El problema del reclutador */
+.problem-card {
+  background: linear-gradient(135deg, rgba(204, 255, 0, 0.06), rgba(0, 210, 255, 0.04));
+  border: 1px solid rgba(204, 255, 0, 0.3);
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+}
+
+.problem-card-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-volt);
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.problem-card-question {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.35;
+}
+
+/* Cifra / Métrica Destacada */
+.highlight-metric-box {
+  background: rgba(14, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-volt);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+}
+
+.highlight-metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.highlight-metric-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-volt);
+}
+
+/* Propuesta de valor */
+.value-prop-box {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Pruebas concretas */
+.proof-section-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.proof-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.proof-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.2rem;
+  transition: var(--transition-smooth);
+}
+
+.proof-item-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateY(-2px);
+}
+
+.proof-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.4rem;
+}
+
+.proof-entity {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.proof-period {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.proof-role {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-blue);
+  margin-bottom: 0.6rem;
+}
+
+.proof-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.6rem;
+}
+
+.proof-achievement {
+  background: rgba(204, 255, 0, 0.06);
+  border-left: 2px solid var(--accent-volt);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+}
+
+/* Pie del cajón / drawer */
+.drawer-footer {
+  padding: 1.2rem 1.6rem;
+  background: rgba(14, 23, 42, 0.95);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.drawer-footer .btn {
+  flex: 1;
+}
+
+/* ==========================================================================
+   MODO RECLUTADOR CON PRISA (30 SEGUNDOS) - VISTA CLÁSICA
+   ========================================================================== */
+.recruiter-view {
+  display: none;
+  max-width: 960px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1.5rem 4rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.recruiter-view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.recruiter-container {
+  background: #0c1322;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 2.8rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.recruiter-header {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 2rem;
+  margin-bottom: 2.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.recruiter-headline h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.recruiter-headline h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-volt);
+  margin-bottom: 1rem;
+}
+
+.recruiter-contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.recruiter-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.recruiter-contact-item a {
+  color: var(--text-main);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.recruiter-contact-item a:hover {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+
+.recruiter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 190px;
+}
+
+/* Secciones Clásicas */
+.cv-section {
+  margin-bottom: 2.4rem;
+}
+
+.cv-section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cv-section-title svg {
+  color: var(--accent-volt);
+}
+
+.cv-summary-text {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+.cv-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.cv-timeline-item {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 2px solid rgba(56, 189, 248, 0.25);
+}
+
+.cv-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px var(--accent-blue);
+}
+
+.cv-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.25rem;
+}
+
+.cv-item-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.cv-item-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-volt);
+  font-weight: 600;
+}
+
+.cv-item-company {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.cv-item-desc {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  margin-bottom: 0.6rem;
+}
+
+.cv-item-bullets {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cv-item-bullets li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  position: relative;
+  padding-left: 1.2rem;
+}
+
+.cv-item-bullets li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--accent-volt);
+}
+
+/* Grid de Habilidades e Idiomas */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.4rem;
+}
+
+.skills-category {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.skills-category-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.skills-tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.skill-tag {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+}
+
+.skill-tag-volt {
+  background: rgba(204, 255, 0, 0.1);
+  border: 1px solid rgba(204, 255, 0, 0.3);
+  color: var(--accent-volt);
+}
+
+/* ==========================================================================
+   MODAL DE CONTACTO RÁPIDO ("¿HABLAMOS?")
+   ========================================================================== */
+.contact-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s;
+}
+
+.contact-modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.contact-modal {
+  background: #0d1527;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  max-width: 520px;
+  width: 100%;
+  padding: 2.2rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  position: relative;
+  transform: translateY(15px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-modal-backdrop.active .contact-modal {
+  transform: translateY(0);
+}
+
+.contact-modal-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.contact-modal-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-volt);
+  background: rgba(204, 255, 0, 0.12);
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.contact-modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+}
+
+.contact-modal-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.contact-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.8rem;
+}
+
+.contact-link-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  color: #fff;
+  transition: var(--transition-smooth);
+}
+
+.contact-link-card:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: var(--accent-volt);
+  transform: translateX(4px);
+}
+
+.contact-link-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(204, 255, 0, 0.12);
+  color: var(--accent-volt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-link-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-link-label {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+}
+
+.contact-link-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   EASTER EGGS MODALS & NOTIFICACIONES
+   ========================================================================== */
+.easter-egg-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 120;
+  background: linear-gradient(135deg, #0f2b5c, #091224);
+  border: 2px solid var(--accent-volt);
+  border-radius: 14px;
+  padding: 1.2rem 1.6rem;
+  max-width: 380px;
+  box-shadow: 0 10px 40px rgba(204, 255, 0, 0.35);
+  transform: translateY(120%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.easter-egg-banner.active {
+  transform: translateY(0);
+}
+
+.easter-egg-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--accent-volt);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.easter-egg-text {
+  font-size: 0.84rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   FOOTER CON LLAMADA A LA ACCIÓN
+   ========================================================================== */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(7, 11, 20, 0.95);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-quote {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   ESTILOS DE IMPRESIÓN (PDF / PRINT STYLES)
+   ========================================================================== */
+@media print {
+  /* Ocultar elementos interactivos en impresión */
+  .top-nav,
+  .telemetry-banner,
+  .court-container-wrapper,
+  .proof-drawer-backdrop,
+  .proof-drawer,
+  .contact-modal-backdrop,
+  .easter-egg-banner,
+  .site-footer,
+  .recruiter-actions,
+  .intro-overlay {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  .recruiter-view {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .recruiter-container {
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    color: #111827 !important;
+  }
+
+  .recruiter-headline h1 {
+    color: #000000 !important;
+    font-size: 22pt !important;
+  }
+
+  .recruiter-headline h2 {
+    color: #1e3a8a !important;
+    font-size: 13pt !important;
+  }
+
+  .recruiter-contact-grid {
+    color: #374151 !important;
+  }
+
+  .cv-section-title {
+    color: #0f172a !important;
+    border-bottom: 2px solid #cbd5e1 !important;
+    font-size: 12pt !important;
+  }
+
+  .cv-timeline-item {
+    border-left-color: #94a3b8 !important;
+  }
+
+  .cv-timeline-item::before {
+    background: #1e3a8a !important;
+  }
+
+  .cv-item-title {
+    color: #0f172a !important;
+  }
+
+  .cv-item-period {
+    color: #1e40af !important;
+  }
+
+  .cv-item-bullets li {
+    color: #334155 !important;
+  }
+
+  .skill-tag, .skill-tag-volt {
+    background: #f1f5f9 !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+  }
+}
+
+/* ==========================================================================
+   ADAPTACIÓN MÓVIL (375px+)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .top-nav {
+    padding: 0.75rem 1rem;
+  }
+
+  .top-nav .open-contact-btn {
+    display: none;
+  }
+
+  .btn-recruiter {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .brand-title {
+    display: none;
+  }
+
+  .brand-badge {
+    display: none;
+  }
+
+  .telemetry-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .quick-filters {
+    width: 100%;
+  }
+
+  .court-frame {
+    aspect-ratio: 9 / 12;
+  }
+
+  .court-instruction-tip {
+    font-size: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    bottom: 8px;
+    max-width: 90%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .court-instruction-tip kbd {
+    display: none;
+  }
+
+  .zone-label-card {
+    max-width: 110px;
+    padding: 0.25rem 0.45rem;
+    border-radius: 6px;
+  }
+
+  .zone-prob-title {
+    font-size: 0.58rem;
+    line-height: 1.15;
+  }
+
+  .zone-metric-badge {
+    display: none;
+  }
+
+  .zone-marker {
+    width: 42px;
+    height: 42px;
+  }
+
+  .zone-marker svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .proof-drawer {
+    max-width: 100%;
+  }
+
+  .recruiter-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .recruiter-container {
+    padding: 1.5rem;
+  }
+}

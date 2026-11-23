@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleFlow HR — Software SaaS de RR. HH. y Personas para Pymes en España</title>
+  <meta name="description" content="Software B2B para pymes: Registro de jornada legal (art. 34.9 ET), gestión de vacaciones, firma electrónica eIDAS y Asistente IA RAG con trazabilidad jurídica.">
+  
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+            accent: {
+              500: '#10b981',
+              600: '#059669',
+            },
+            dark: {
+              800: '#0f172a',
+              900: '#020617',
+              700: '#1e293b'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .gradient-hero {
+      background: radial-gradient(circle at 50% -20%, #eff6ff 0%, #ffffff 75%);
+    }
+    .badge-glow {
+      box-shadow: 0 0 20px -3px rgba(37, 99, 235, 0.35);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-slate-50 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 glass-card bg-white/90 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 to-brand-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-heading font-extrabold text-2xl tracking-tight text-slate-900 flex items-center gap-1.5">
+              PeopleFlow <span class="text-brand-600">HR</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">SaaS B2B para Pymes</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 text-sm font-medium text-slate-600">
+          <a href="#video-presentacion" class="px-2.5 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition flex items-center gap-1.5 font-semibold text-brand-700 bg-brand-50/70 border border-brand-200/50">
+            <i data-lucide="play" class="w-3.5 h-3.5 text-brand-600 fill-brand-600"></i>
+            Vídeo
+          </a>
+          <a href="#modulos" class="px-2.5 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">Módulos</a>
+          <a href="#preguntas-respuestas" class="px-3 py-2 rounded-lg font-bold text-indigo-700 bg-indigo-50 border border-indigo-200/80 hover:bg-indigo-100 transition flex items-center gap-1.5 shadow-sm">
+            <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <i data-lucide="message-square" class="w-3.5 h-3.5 text-indigo-600"></i>
+            Hazme Preguntas
+          </a>
+          <a href="#normativa" class="px-2.5 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">Cumplimiento</a>
+          <a href="#calculadora" class="px-2.5 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">Calculadora</a>
+          <a href="#precios" class="px-2.5 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">Planes</a>
+          <a href="#faq" class="px-2.5 py-2 rounded-lg hover:text-brand-600 hover:bg-slate-100 transition">FAQ</a>
+        </nav>
+
+        <!-- CTA Buttons -->
+        <div class="hidden sm:flex items-center space-x-3">
+          <button onclick="openModal('login')" class="text-sm font-semibold text-slate-700 hover:text-brand-600 px-3 py-2 transition">
+            Iniciar sesión
+          </button>
+          <button onclick="openModal('demo')" class="text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all duration-200 flex items-center gap-2">
+            <span>Solicitar Demo</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="md:hidden flex items-center">
+          <button id="mobileMenuBtn" aria-label="Abrir menú" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-2">
+      <a href="#preguntas-respuestas" class="block px-3 py-2.5 rounded-lg text-indigo-700 bg-indigo-50 font-bold flex items-center gap-2 border border-indigo-200">
+        <i data-lucide="message-square" class="w-4 h-4 text-indigo-600"></i> 💬 Hazme Preguntas (Chat en Vivo)
+      </a>
+      <a href="#video-presentacion" class="block px-3 py-2 rounded-lg text-brand-700 bg-brand-50 font-bold flex items-center gap-2">
+        <i data-lucide="play" class="w-4 h-4 fill-brand-600"></i> Vídeo Oficial
+      </a>
+      <a href="#modulos" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Módulos</a>
+      <a href="#normativa" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Normativa & Seguridad</a>
+      <a href="#calculadora" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Calculadora de Ahorro</a>
+      <a href="#precios" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Precios</a>
+      <a href="#faq" class="block px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium">Preguntas Frecuentes</a>
+      <div class="pt-4 border-t border-slate-100 flex flex-col gap-2">
+        <button onclick="openModal('login')" class="w-full text-center py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700">Acceso Clientes</button>
+        <button onclick="openModal('demo')" class="w-full text-center py-2.5 rounded-xl bg-brand-600 text-white font-semibold shadow">Solicitar Demo Gratis</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section class="relative pt-12 pb-20 md:pt-20 md:pb-32 gradient-hero overflow-hidden">
+    <!-- Background glowing orbs -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-brand-200/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Top Compliance Badge -->
+      <div class="flex justify-center mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-brand-700 text-xs sm:text-sm font-semibold badge-glow">
+          <span class="flex h-2 w-2 rounded-full bg-accent-500 animate-pulse"></span>
+          <span>100% Conforme a Inspección de Trabajo (Art. 34.9 ET) & eIDAS UE</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-accent-500"></i>
+        </div>
+      </div>
+
+      <!-- Main Headline & Subhead -->
+      <div class="text-center max-w-4xl mx-auto space-y-6">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight font-heading leading-[1.15]">
+          Gestión de RR. HH. para pymes: <br class="hidden sm:inline">
+          <span class="bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 bg-clip-text text-transparent">
+            sin papeles, sin fricción y sin riesgos legales.
+          </span>
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto font-normal">
+          Centraliza el <strong>fichaje diario con trazabilidad inalterable</strong>, gestiona <strong>vacaciones con flujos de aprobación automáticos</strong>, firma contratos bajo el estándar <strong>eIDAS</strong> y resuelve dudas 24/7 con el primer <strong>Asistente IA con base de conocimiento normativa oficial</strong>.
+        </p>
+
+        <!-- CTA Buttons Group -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button onclick="openModal('demo')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-base shadow-lg shadow-brand-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2">
+            <span>Iniciar prueba de 14 días</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+          <a href="#video-presentacion" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-semibold text-base border border-slate-300 shadow-sm transition-all duration-200 flex items-center justify-center gap-2 group">
+            <div class="w-6 h-6 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-brand-600 ml-0.5"></i>
+            </div>
+            <span>Ver vídeo presentación</span>
+          </a>
+          <a href="#demo-interactiva" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-base border border-slate-200 transition-all duration-200 flex items-center justify-center gap-2">
+            <i data-lucide="layers" class="w-5 h-5 text-slate-600"></i>
+            <span>Demo interactiva</span>
+          </a>
+        </div>
+
+        <!-- Social Proof Subtitle -->
+        <div class="pt-8 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm text-slate-500 font-medium">
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-600"></i>
+            <span>Sin tarjeta de crédito requerida</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-600"></i>
+            <span>Custodia legal de 4 años garantizada</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-accent-600"></i>
+            <span>Configuración lista en 30 minutos</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ================= HERO INTERACTIVE DASHBOARD PREVIEW ================= -->
+      <div class="mt-12 sm:mt-16 max-w-5xl mx-auto rounded-2xl p-2 sm:p-4 bg-slate-900/5 shadow-2xl border border-slate-200/80 backdrop-blur">
+        <div class="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-inner">
+          
+          <!-- Mockup Header Bar -->
+          <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between text-xs">
+            <div class="flex items-center space-x-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+              <span class="ml-2 font-mono text-slate-400 hidden sm:inline">app.peopleflowhr.com/dashboard</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 font-semibold border border-emerald-800">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                Inspección Laboral: 100% OK
+              </span>
+              <div class="w-7 h-7 rounded-full bg-brand-600 flex items-center justify-center font-bold text-white text-[11px]">
+                RR
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup Body Preview -->
+          <div class="p-4 sm:p-6 bg-slate-50/60 grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <!-- Widget 1: Registro Diario -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+                  <span>Jornada de Hoy</span>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-brand-700 font-semibold">Art. 34.9 ET</span>
+                </div>
+                <div class="mt-2 text-2xl font-bold text-slate-900">42 / 45 fichajes</div>
+                <p class="text-xs text-slate-500 mt-1">93% plantilla registrada a tiempo • 3 en teletrabajo</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-emerald-600 font-semibold flex items-center gap-1">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i> Registro inalterable
+                </span>
+                <span class="text-slate-400">Ver informe</span>
+              </div>
+            </div>
+
+            <!-- Widget 2: Vacaciones & Ausencias -->
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-slate-500 text-xs font-medium">
+                  <span>Vacaciones & Turnos</span>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold">2 pendientes</span>
+                </div>
+                <div class="mt-2 text-2xl font-bold text-slate-900">100% Cobertura</div>
+                <p class="text-xs text-slate-500 mt-1">Sin solapamientos críticos en Dpto. Técnico</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="text-slate-600">Cadena de aprobación activa</span>
+                <span class="text-brand-600 font-semibold">Revisar (2)</span>
+              </div>
+            </div>
+
+            <!-- Widget 3: Asistente RAG Activo -->
+            <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-4 rounded-xl shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-indigo-200 text-xs font-medium">
+                  <span class="flex items-center gap-1">
+                    <i data-lucide="bot" class="w-3.5 h-3.5 text-indigo-400"></i> Asistente IA RAG
+                  </span>
+                  <span class="px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-300 text-[10px] font-mono">BOE Activo</span>
+                </div>
+                <div class="mt-2 text-sm text-slate-200 font-medium">
+                  "Resuelto: El empleado puede registrar su jornada desde casa conforme a la Ley 10/2021 de Trabajo a Distancia."
+                </div>
+              </div>
+              <div class="mt-3 pt-2 border-t border-indigo-800/80 flex items-center justify-between text-[11px] text-indigo-300">
+                <span>Cita: Ley 10/2021 Art. 14</span>
+                <span class="text-emerald-400 font-semibold flex items-center gap-1">
+                  <i data-lucide="check-check" class="w-3 h-3"></i> Trazable
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= TRUST & VALUE STATS ================= -->
+  <section class="py-12 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        
+        <div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">4 Años</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Custodia legal de fichajes (ET)</div>
+        </div>
+
+        <div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-brand-600 font-heading">100%</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Auditable ante la ITSS y AEPD</div>
+        </div>
+
+        <div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">85%</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Menos tiempo en tareas manuales</div>
+        </div>
+
+        <div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-accent-600 font-heading">0€</div>
+          <div class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Multas por incumplimiento horario</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VÍDEO OFICIAL DE PRESENTACIÓN ================= -->
+  <section id="video-presentacion" class="py-16 sm:py-24 bg-gradient-to-b from-white via-slate-50 to-slate-50 border-b border-slate-200 relative overflow-hidden">
+    <!-- Ambient subtle background glow -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-brand-100/50 rounded-full blur-3xl pointer-events-none -z-10"></div>
+    
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Video Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-bold mb-3 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+          <span>Vídeo Oficial de Presentación</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading tracking-tight">
+          Descubre PeopleFlow HR en acción
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Mira cómo nuestra plataforma unifica el registro diario de jornada, la firma electrónica de documentos y el asistente virtual inteligente para pymes.
+        </p>
+      </div>
+
+      <!-- Modern Video Player Container -->
+      <div class="relative mx-auto rounded-3xl p-2 sm:p-4 bg-gradient-to-tr from-slate-900/10 via-brand-500/10 to-indigo-500/10 border border-slate-300 shadow-2xl backdrop-blur">
+        <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner">
+          <video 
+            id="peopleflowVideoPlayer"
+            class="w-full aspect-video object-cover rounded-xl"
+            controls
+            preload="metadata"
+            playsinline
+          >
+            <source src="video.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción directa de vídeos MP4. Puedes descargarlo en video.mp4.
+          </video>
+        </div>
+
+        <!-- 3 Highlights from the Video -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-xs">
+          
+          <div class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-blue-100 text-brand-700 flex items-center justify-center shrink-0">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900">Registro Diario Legal</div>
+              <div class="text-[11px] text-slate-500">100% conforme a ITSS y art. 34.9</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900">Firma Digital eIDAS</div>
+              <div class="text-[11px] text-slate-500">Contratos con valor probatorio pleno</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-accent-600 flex items-center justify-center shrink-0">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="font-bold text-slate-900">Asistente Virtual RAG</div>
+              <div class="text-[11px] text-slate-500">Respuestas trazables con BOE y AEPD</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= MÓDULOS PRINCIPALES ================= -->
+  <section id="modulos" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-xs font-bold tracking-widest text-brand-600 uppercase">Solución Integral para Pymes</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+          Todo lo que necesita tu departamento de personas en una sola plataforma
+        </p>
+        <p class="mt-4 text-base sm:text-lg text-slate-600">
+          Diseñado desde el primer día para adaptarse a la normativa laboral española y a la realidad operativa de las pequeñas y medianas empresas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Tarjeta 1: Registro de Jornada -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-blue-100 text-brand-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="clock" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Registro Diario de Jornada</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Cumplimiento exacto del Art. 34.9 del Estatuto de los Trabajadores. Fichaje individual de entrada, salida y pausas con trazabilidad inalterable.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> No sobrescribe registros (historial íntegro)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Circuito de validación de incidencias
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Adaptado a teletrabajo (Ley 10/2021)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="shield" class="w-4 h-4 text-brand-600"></i> Cero biometría invasiva (respeto AEPD)
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-brand-600 flex items-center justify-between">
+            <span>Conservación 4 años</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Firma Electrónica eIDAS -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="file-signature" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Firma Digital & Documentos</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Envía contratos, anexos, acuerdos de trabajo remoto y políticas internas para su firma electrónica con plena validez legal bajo eIDAS y Ley 6/2020.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Doble factor de autenticación (2FA)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Informe probatorio con huella hash
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Orden de firmantes secuencial o paralelo
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Alertas de expiración y recordatorios
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-indigo-600 flex items-center justify-between">
+            <span>Reglamento UE 910/2014</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Tarjeta 3: Vacaciones y Ausencias -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="calendar-days" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Vacaciones y Ausencias</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Acaba con los correos y hojas de cálculo. Visualiza calendarios por equipo, controla solapamientos y gestiona bolsas de horas o días fácilmente.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Cadena de aprobación: Empleado ➔ Manager ➔ RRHH
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Control automático de cobertura mínima
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Carga de justificantes médicos o bajas
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Calendarios según convenio colectivo
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-amber-600 flex items-center justify-between">
+            <span>Gestión sin solapamientos</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Tarjeta 4: Alta e Importación Masiva -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Importación Asistida</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Carga tu plantilla en minutos mediante plantillas CSV (UTF-8) o XLSX con validación previa de duplicados, centros y fechas.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Entorno de prueba previo (Sandbox)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Informe detallado de errores por fila
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Mapeo de centros y responsables directos
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-emerald-600 flex items-center justify-between">
+            <span>Plantillas oficiales versionadas</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Tarjeta 5: Portal del Empleado -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Portal del Empleado</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Acceso web y móvil seguro para cada trabajador: fichaje en un clic, consulta de saldo, descarga de nóminas y firma desde cualquier lugar.
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Autonomía total para el empleado
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Principio de mínimo privilegio RGPD
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Notificaciones automáticas de estado
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-purple-600 flex items-center justify-between">
+            <span>Web Responsive & Móvil</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Tarjeta 6: API REST & Webhooks -->
+        <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">API REST & Webhooks</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Conecta PeopleFlow HR con tu software de nómina (A3, Sage), ERP o herramientas corporativas (Google Workspace, Slack, Microsoft Teams).
+            </p>
+            <ul class="text-xs text-slate-500 space-y-2 mb-6">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Autenticación OAuth 2.0 segura
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Webhooks de altas, bajas y firmas
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Especificación OpenAPI disponible
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-100 text-xs font-semibold text-rose-600 flex items-center justify-between">
+            <span>Documentación para desarrolladores</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CONSULTORIO INTERACTIVO: PREGUNTAS Y RESPUESTAS ================= -->
+  <section id="preguntas-respuestas" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div id="asistente-ia"></div>
+    <!-- Background lights -->
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Left Column: Presentación del Consultorio y Categorías -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Asistente en Directo • Respuestas Inmediatas</span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight font-heading leading-tight">
+            ¿Tienes dudas? <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-blue-300 to-emerald-400">
+              Hazme tus preguntas y te respondo al instante.
+            </span>
+          </h2>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Puedes preguntarme <strong>cualquier cosa</strong>: cómo funciona el software, cómo fichar, qué exige la ley (Estatuto art. 34.9), teletrabajo, vacaciones, multas de la Inspección, validez de la firma digital o precios.
+          </p>
+
+          <!-- Categorías rápidas -->
+          <div class="pt-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-1.5">
+              <i data-lucide="tag" class="w-3.5 h-3.5 text-indigo-400"></i>
+              <span>Filtra por tema para ver sugerencias:</span>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button onclick="setCategory('todos')" id="cat-todos" class="cat-pill active px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold transition border border-indigo-500">
+                🌟 Más Populares
+              </button>
+              <button onclick="setCategory('jornada')" id="cat-jornada" class="cat-pill px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition border border-slate-700">
+                🕒 Jornada & Fichaje
+              </button>
+              <button onclick="setCategory('vacaciones')" id="cat-vacaciones" class="cat-pill px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition border border-slate-700">
+                🌴 Vacaciones & Permisos
+              </button>
+              <button onclick="setCategory('firma')" id="cat-firma" class="cat-pill px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition border border-slate-700">
+                ✍️ Firma & Contratos
+              </button>
+              <button onclick="setCategory('ley')" id="cat-ley" class="cat-pill px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition border border-slate-700">
+                ⚖️ Multas & Inspección
+              </button>
+              <button onclick="setCategory('precios')" id="cat-precios" class="cat-pill px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 font-medium transition border border-slate-700">
+                💳 Precios & Planes
+              </button>
+            </div>
+          </div>
+
+          <!-- Puntos Clave de Confianza -->
+          <div class="space-y-3 pt-3 border-t border-slate-800 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Cita fuentes oficiales del <strong>BOE</strong> y de la <strong>AEPD</strong>.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Respuestas redactadas en español con rigor y ejemplos prácticos.</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+              <span>Disponible 24/7 sin registro previo requerido.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Chat Box -->
+        <div class="lg:col-span-7">
+          <div id="chatContainer" class="rounded-2xl bg-slate-800/95 border-2 border-slate-700/80 shadow-2xl overflow-hidden flex flex-col h-[600px] transition-all">
+            
+            <!-- Chat Header -->
+            <div class="p-4 bg-slate-800 border-b border-slate-700 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="relative">
+                  <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white shadow">
+                    <i data-lucide="bot" class="w-5 h-5"></i>
+                  </div>
+                  <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-slate-800"></span>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-white flex items-center gap-2">
+                    Asistente Inteligente PeopleFlow
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-mono font-bold">● En Línea</span>
+                  </div>
+                  <div class="text-xs text-slate-400">
+                    Pregúntame lo que quieras • Base BOE & Empresa activa
+                  </div>
+                </div>
+              </div>
+              
+              <div class="flex items-center gap-2">
+                <button onclick="resetChat()" title="Reiniciar chat" class="text-xs text-slate-400 hover:text-white px-2 py-1 rounded bg-slate-700/50 hover:bg-slate-700 flex items-center gap-1 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Limpiar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Question Chips -->
+            <div id="categoryPillsContainer" class="p-2.5 bg-slate-800/60 border-b border-slate-700/70 overflow-x-auto whitespace-nowrap custom-scrollbar flex gap-2">
+              <!-- Loaded dynamically via JavaScript based on selected category -->
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-4 custom-scrollbar text-sm">
+              
+              <!-- Welcome message -->
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 mt-0.5">
+                  <i data-lucide="bot" class="w-4 h-4"></i>
+                </div>
+                <div class="bg-slate-700/90 rounded-2xl rounded-tl-sm p-4 max-w-[90%] text-slate-100 text-sm leading-relaxed border border-slate-600">
+                  <p class="font-bold text-indigo-300 text-sm mb-1">¡Hola! ¿En qué puedo ayudarte hoy?</p>
+                  <p>Soy el asistente especializado de <strong>PeopleFlow HR</strong>. Puedes hacerme <strong>cualquier pregunta</strong> sobre:</p>
+                  <ul class="text-xs text-slate-300 mt-2 space-y-1 pl-4 list-disc">
+                    <li>Cómo fichar y cumplir el <strong>Art. 34.9 del Estatuto de los Trabajadores</strong>.</li>
+                    <li>Registro en <strong>teletrabajo</strong> (Ley 10/2021) y pausas.</li>
+                    <li>Cálculo y aprobación de <strong>vacaciones o bajas médicas</strong>.</li>
+                    <li>Validez legal de la <strong>firma digital eIDAS</strong>.</li>
+                    <li>Precios de nuestros planes y cómo probarlo 14 días gratis.</li>
+                  </ul>
+                  <p class="text-xs text-slate-400 mt-3 pt-2 border-t border-slate-600">Escribe tu pregunta abajo o pulsa en cualquiera de los botones sugeridos.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Chat Input Form -->
+            <div class="p-3.5 bg-slate-800 border-t border-slate-700">
+              <form id="chatForm" onsubmit="handleChatSubmit(event)" class="flex gap-2">
+                <input 
+                  type="text" 
+                  id="chatInput" 
+                  placeholder="Escribe aquí tu pregunta (ej: ¿cómo ficho si teletrabajo?, ¿cuánto cuesta?)..." 
+                  class="flex-1 bg-slate-900 text-white placeholder-slate-400 text-sm rounded-xl px-4 py-3 border border-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition"
+                  autocomplete="off"
+                >
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-xl font-bold text-sm flex items-center gap-1.5 shadow-lg transition">
+                  <span>Preguntar</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= DEMO INTERACTIVA DE PANELES ================= -->
+  <section id="demo-interactiva" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-xs font-bold tracking-widest text-brand-600 uppercase">Pruébalo en Directo</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+          Experimenta los flujos de trabajo de PeopleFlow
+        </p>
+        <p class="mt-4 text-base text-slate-600">
+          Haz clic en las pestañas para interactuar con las funciones clave de la plataforma tal y como las verían tus administradores y empleados.
+        </p>
+      </div>
+
+      <!-- Tab Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button onclick="switchTab('jornada')" id="tab-btn-jornada" class="demo-tab-btn active px-5 py-2.5 rounded-xl font-semibold text-sm border bg-brand-600 text-white border-brand-600 shadow-sm transition">
+          🕒 Fichaje & Jornada
+        </button>
+        <button onclick="switchTab('vacaciones')" id="tab-btn-vacaciones" class="demo-tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm border bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 transition">
+          🌴 Vacaciones & Aprobación
+        </button>
+        <button onclick="switchTab('firma')" id="tab-btn-firma" class="demo-tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm border bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 transition">
+          ✍️ Firma Digital eIDAS
+        </button>
+        <button onclick="switchTab('importacion')" id="tab-btn-importacion" class="demo-tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm border bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200 transition">
+          📥 Carga Masiva CSV/XLSX
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="max-w-4xl mx-auto bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        
+        <!-- PANEL 1: FICHAJE Y JORNADA -->
+        <div id="tab-content-jornada" class="demo-tab-panel space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Módulo de Presencia</span>
+              <h3 class="text-xl font-bold text-slate-900">Simulador de Fichaje del Empleado</h3>
+              <p class="text-xs text-slate-500">Prueba cómo un empleado registra su entrada o salida en tiempo real.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="fichajeStatusBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                🔴 Fuera de jornada
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            
+            <!-- Simulador de Botones -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 text-center space-y-4">
+              <div class="text-sm font-semibold text-slate-600">Hora actual del sistema</div>
+              <div id="liveClock" class="text-4xl font-mono font-extrabold text-slate-900">--:--:--</div>
+              <p class="text-xs text-slate-400">Modalidad: Presencial / Teletrabajo • Sin rastreo GPS invasivo</p>
+              
+              <div class="flex justify-center gap-3 pt-2">
+                <button id="btnEntrada" onclick="simularFichaje('entrada')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow flex items-center gap-2 transition">
+                  <i data-lucide="log-in" class="w-4 h-4"></i>
+                  <span>Fichar Entrada</span>
+                </button>
+                <button id="btnSalida" onclick="simularFichaje('salida')" disabled class="px-6 py-3 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed flex items-center gap-2 transition">
+                  <i data-lucide="log-out" class="w-4 h-4"></i>
+                  <span>Fichar Salida</span>
+                </button>
+              </div>
+
+              <div id="fichajeFeedback" class="text-xs font-medium text-slate-500 min-h-[20px] transition">
+                Haz clic en "Fichar Entrada" para comenzar el registro.
+              </div>
+            </div>
+
+            <!-- Trazabilidad Legal en Vivo -->
+            <div class="bg-slate-900 text-white p-6 rounded-xl space-y-3 font-mono text-xs">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                <span class="text-brand-400 font-bold">TRAZABILIDAD AUDITABLE (Art. 34.9 ET)</span>
+                <span class="text-[10px] text-slate-400">INALTERABLE</span>
+              </div>
+              <div id="logTrazabilidad" class="space-y-1.5 text-slate-300 min-h-[110px] overflow-y-auto max-h-[140px] custom-scrollbar">
+                <div class="text-slate-500">[Esperando interacción de fichaje...]</div>
+              </div>
+              <div class="pt-2 border-t border-slate-800 text-[10px] text-emerald-400 flex items-center gap-1">
+                <i data-lucide="check" class="w-3 h-3"></i> Registro protegido: Los datos originales nunca se sobrescriben.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PANEL 2: VACACIONES Y AUSENCIAS -->
+        <div id="tab-content-vacaciones" class="demo-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Gestión de Ausencias</span>
+              <h3 class="text-xl font-bold text-slate-900">Workflow de Aprobación de Vacaciones</h3>
+              <p class="text-xs text-slate-500">Solicita días y visualiza cómo el flujo de aprobación se activa automáticamente.</p>
+            </div>
+            <div class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 text-brand-700">
+              Saldo disponible: <strong id="saldoDias">22</strong> días laborables
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Solicitud</label>
+                  <select id="tipoAusencia" class="w-full text-xs rounded-lg border border-slate-300 p-2 text-slate-800 focus:outline-none">
+                    <option value="vacaciones">Vacaciones Retribuidas (Convenio)</option>
+                    <option value="asuntos">Días de Asuntos Propios</option>
+                    <option value="medico">Cita Médica / Justificante</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Días a solicitar</label>
+                  <input type="number" id="numDiasSolicitados" value="5" min="1" max="15" class="w-full text-xs rounded-lg border border-slate-300 p-2 text-slate-800 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Comentario para el responsable</label>
+                  <input type="text" id="comentarioAusencia" placeholder="Ej: Vacaciones de verano coordinadas con equipo" class="w-full text-xs rounded-lg border border-slate-300 p-2 text-slate-800 focus:outline-none">
+                </div>
+              </div>
+
+              <button onclick="solicitarVacaciones()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow transition">
+                Enviar Solicitud al Responsable
+              </button>
+            </div>
+
+            <!-- Estado del Workflow -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 flex flex-col justify-between">
+              <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-3">Circuito de Aprobación</h4>
+              
+              <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">1</div>
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-800">Empleado (Solicitud iniciada)</div>
+                    <div id="wfPaso1" class="text-slate-500 text-[11px]">Esperando envío...</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div id="wfCircle2" class="w-7 h-7 rounded-full bg-slate-100 text-slate-400 font-bold flex items-center justify-center text-xs">2</div>
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-800">Responsable Directo (Validación de solapamiento)</div>
+                    <div id="wfPaso2" class="text-slate-400 text-[11px]">Pendiente de revisión</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div id="wfCircle3" class="w-7 h-7 rounded-full bg-slate-100 text-slate-400 font-bold flex items-center justify-center text-xs">3</div>
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-800">RR. HH. & Calendario Oficial</div>
+                    <div id="wfPaso3" class="text-slate-400 text-[11px]">Actualización en nómina y calendario</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="wfAvisoLegal" class="mt-4 p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-[11px] text-amber-800">
+                ⚠️ <strong>Recordatorio legal:</strong> Una solicitud en estado pendiente no equivale a autorización. Solo una aprobación formal valida la ausencia.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PANEL 3: FIRMA DIGITAL EIDAS -->
+        <div id="tab-content-firma" class="demo-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Servicios de Confianza</span>
+              <h3 class="text-xl font-bold text-slate-900">Demostrador de Firma Electrónica con Custodia</h3>
+              <p class="text-xs text-slate-500">Validez jurídica conforme a la Ley 6/2020 y Reglamento eIDAS (UE) 910/2014.</p>
+            </div>
+            <div class="text-xs font-semibold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700">
+              Certificado de Evidencias SHA-256
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
+              <div class="border border-slate-200 rounded-lg p-3 bg-slate-50 text-xs">
+                <div class="font-bold text-slate-800">Documento: Contrato de Trabajo Indefinido - Anexo Teletrabajo</div>
+                <div class="text-slate-500 mt-1">Firmante: Carlos Morales (DNI: ***4821*)</div>
+                <div class="text-slate-400 text-[10px] mt-0.5">Hash del fichero: e3b0c44298fc1c149afbf4c8996fb92427ae41e4...</div>
+              </div>
+
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Código de Verificación (SMS / Correo)</label>
+                <div class="flex gap-2">
+                  <input type="text" id="otpCode" value="849201" readonly class="bg-slate-100 border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-center font-bold tracking-widest text-slate-800 w-32">
+                  <button onclick="firmarDocumentoDemo()" class="flex-1 py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>
+                    <span>Completar Firma Electrónica</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="firmaStatus" class="text-xs text-slate-500 italic">
+                Listo para sellar evidencias temporales.
+              </div>
+            </div>
+
+            <!-- Informe de Evidencias -->
+            <div class="bg-slate-900 text-white p-5 rounded-xl text-xs font-mono space-y-2">
+              <div class="text-indigo-400 font-bold border-b border-slate-800 pb-2 flex items-center justify-between">
+                <span>INFORME PROBATORIO DE EVIDENCIAS</span>
+                <span id="firmaBadge" class="text-amber-400 text-[10px]">PENDIENTE</span>
+              </div>
+              <div id="evidenciasBody" class="space-y-1.5 text-slate-300 text-[11px]">
+                <div>• Identidad firmante: Autenticación por correo + OTP</div>
+                <div>• Sellado de tiempo cualificado: RFC 3161</div>
+                <div>• Trazabilidad de IP y agente de usuario: Registrada</div>
+                <div>• Estado: Esperando firma del destinatario...</div>
+              </div>
+              <div class="pt-3 border-t border-slate-800 text-[10px] text-slate-400">
+                La firma electrónica generada genera prueba pericial en sede judicial en caso de litigio.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: CARGA MASIVA CSV/XLSX -->
+        <div id="tab-content-importacion" class="demo-tab-panel hidden space-y-6">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-slate-200 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Onboarding Rápido</span>
+              <h3 class="text-xl font-bold text-slate-900">Validador de Carga Masiva de Plantilla</h3>
+              <p class="text-xs text-slate-500">Comprueba cómo el sistema previene errores de fechas, responsables o campos duplicados.</p>
+            </div>
+            <div class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">
+              Plantilla Oficial v2.1 (UTF-8)
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+              <span>Simulación de Archivo: `plantilla_empleados_septiembre.csv`</span>
+              <button onclick="simularValidacionCSV()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                Validar en Entorno Sandbox
+              </button>
+            </div>
+
+            <!-- Tabla de Datos Muestra -->
+            <div class="overflow-x-auto text-xs">
+              <table class="w-full text-left border-collapse border border-slate-200">
+                <thead class="bg-slate-100 text-slate-700">
+                  <tr>
+                    <th class="p-2 border border-slate-200">ID Único</th>
+                    <th class="p-2 border border-slate-200">Nombre & Apellidos</th>
+                    <th class="p-2 border border-slate-200">Email Corporativo</th>
+                    <th class="p-2 border border-slate-200">Centro / Dpto.</th>
+                    <th class="p-2 border border-slate-200">Estado Validación</th>
+                  </tr>
+                </thead>
+                <tbody id="csvRows" class="text-slate-600">
+                  <tr>
+                    <td class="p-2 border border-slate-200 font-mono">EMP-001</td>
+                    <td class="p-2 border border-slate-200">Lucía Serrano Ruiz</td>
+                    <td class="p-2 border border-slate-200">lucia@empresa.com</td>
+                    <td class="p-2 border border-slate-200">Madrid / Producto</td>
+                    <td class="p-2 border border-slate-200 text-slate-400 font-semibold" id="valRow1">Pendiente</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 font-mono">EMP-002</td>
+                    <td class="p-2 border border-slate-200">Alejandro Cano Díaz</td>
+                    <td class="p-2 border border-slate-200">alejandro@empresa.com</td>
+                    <td class="p-2 border border-slate-200">Valencia / Soporte</td>
+                    <td class="p-2 border border-slate-200 text-slate-400 font-semibold" id="valRow2">Pendiente</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 font-mono">EMP-003</td>
+                    <td class="p-2 border border-slate-200">Marta Gil Pons</td>
+                    <td class="p-2 border border-slate-200">marta.gil@empresa.com</td>
+                    <td class="p-2 border border-slate-200">Sevilla / Ventas</td>
+                    <td class="p-2 border border-slate-200 text-slate-400 font-semibold" id="valRow3">Pendiente</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div id="csvValidationReport" class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+              Haz clic en "Validar en Entorno Sandbox" para verificar la integridad de los datos antes de importar a producción.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= CALCULADORA INTERACTIVA DE ROI ================= -->
+  <section id="calculadora" class="py-20 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-xs font-bold tracking-widest text-brand-600 uppercase">Ahorro y Rentabilidad</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+          Calcula cuánto dinero y tiempo ahorrará tu pyme
+        </p>
+        <p class="mt-4 text-base text-slate-600">
+          Elimina tareas administrativas manuales, papel físico y reduce a cero el riesgo de sanciones laborales de hasta 7.500€ por falta grave.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Controles de la Calculadora -->
+        <div class="lg:col-span-7 p-8 sm:p-10 space-y-8">
+          
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-sm font-bold text-slate-800">Número de Empleados en tu Empresa</label>
+              <span id="sliderValueEmployees" class="text-xl font-extrabold text-brand-600 font-mono">35 empleados</span>
+            </div>
+            <input 
+              type="range" 
+              id="sliderEmployees" 
+              min="5" 
+              max="200" 
+              value="35" 
+              step="5"
+              oninput="recalcularROI()"
+              class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+            >
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
+              <span>5 pers.</span>
+              <span>50 pers.</span>
+              <span>100 pers.</span>
+              <span>200 pers.</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-sm font-bold text-slate-800">Coste de hora de gestión administrativa (estimado)</label>
+              <span id="sliderValueCost" class="text-base font-bold text-slate-700 font-mono">22 € / hora</span>
+            </div>
+            <input 
+              type="range" 
+              id="sliderCost" 
+              min="15" 
+              max="45" 
+              value="22" 
+              step="1"
+              oninput="recalcularROI()"
+              class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-600"
+            >
+          </div>
+
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-600 space-y-1.5">
+            <div class="font-bold text-brand-900 flex items-center gap-1.5">
+              <i data-lucide="info" class="w-4 h-4 text-brand-600"></i>
+              Factores incluidos en la estimación:
+            </div>
+            <p>• 4.5 horas mensuales por empleado en gestión de nóminas, dudas, vacaciones y firmas.</p>
+            <p>• 80% de resolución automática mediante el Asistente IA RAG y portal de autogestión.</p>
+          </div>
+
+        </div>
+
+        <!-- Resultados del Ahorro -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-brand-700 to-indigo-900 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-brand-200 font-bold">Ahorro Anual Estimado</span>
+            <div id="resAhorroEuros" class="text-4xl sm:text-5xl font-extrabold mt-3 font-heading text-white">
+              11.088 €
+            </div>
+            <div class="text-xs text-brand-200 mt-1">al año en costes de gestión interna</div>
+          </div>
+
+          <div class="my-6 space-y-4 pt-4 border-t border-brand-500/40">
+            <div>
+              <div class="text-xs text-brand-200">Tiempo mensual recuperado</div>
+              <div id="resHorasAhorro" class="text-2xl font-bold text-white font-mono">42 horas / mes</div>
+            </div>
+            <div>
+              <div class="text-xs text-brand-200">Riesgo legal de sanción ITSS</div>
+              <div class="text-lg font-bold text-emerald-300 flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Reducido a 0%
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openModal('demo')" class="w-full py-3.5 rounded-xl bg-white hover:bg-slate-100 text-brand-900 font-extrabold text-sm shadow-md transition text-center">
+            Comenzar a ahorrar ahora
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= NORMATIVA Y SEGURIDAD ================= -->
+  <section id="normativa" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-xs font-bold tracking-widest text-brand-600 uppercase">Seguridad Jurídica y RGPD</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+          Normativa española integrada en el núcleo del sistema
+        </p>
+        <p class="mt-4 text-base text-slate-600">
+          La tecnología sin rigor legal genera multas. En PeopleFlow cada proceso está diseñado en estrecha coherencia con las directrices oficiales.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-blue-100 text-brand-700 flex items-center justify-center font-bold text-sm mb-4">
+            ET
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Estatuto Trabajadores</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+            Real Decreto Legislativo 2/2015, art. 34.9. Registro individual de jornada y custodia garantizada durante 4 años para ITSS y representantes.
+          </p>
+          <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
+            <span>Consultar BOE</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm mb-4">
+            LTD
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Ley de Teletrabajo</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+            Ley 10/2021, art. 14. Registro fiel del tiempo dedicado al trabajo a distancia garantizando el derecho a la desconexión digital y flexibilidad.
+          </p>
+          <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
+            <span>Consultar Ley 10/2021</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mb-4">
+            eIDAS
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Reglamento eIDAS & Ley 6/2020</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+            Firma electrónica legal europea. Sellado de tiempo y custodia de pruebas admisibles en juicio sin posibilidad de rechazo formal.
+          </p>
+          <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
+            <span>Ley 6/2020 de Confianza</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-brand-300 transition">
+          <div class="w-10 h-10 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm mb-4">
+            AEPD
+          </div>
+          <h3 class="font-bold text-slate-900 mb-2">Criterio AEPD Biometría</h3>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+            Sin sistemas biométricos invasivos por defecto. Cumplimiento riguroso de la Guía de Control de Presencia y minimización de datos.
+          </p>
+          <a href="https://www.aepd.es/guias/guia-control-presencia-biometrico.pdf" target="_blank" rel="noopener" class="text-xs font-semibold text-brand-600 hover:underline flex items-center gap-1">
+            <span>Guía AEPD Biometría</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PRECIOS TRANSPARENTES ================= -->
+  <section id="precios" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-xs font-bold tracking-widest text-brand-600 uppercase">Tarifas Transparentes</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+          Planes flexibles pensados para la escala de tu pyme
+        </p>
+        <p class="mt-4 text-base text-slate-600">
+          Sin costes ocultos por configuración ni permanencia obligatoria.
+        </p>
+
+        <!-- Toggle Anual / Mensual -->
+        <div class="mt-8 flex items-center justify-center gap-3">
+          <span id="labelMensual" class="text-sm font-semibold text-slate-600">Pago Mensual</span>
+          <button id="billingToggle" onclick="toggleBilling()" aria-label="Cambiar a facturación anual" class="w-14 h-8 bg-brand-600 rounded-full p-1 transition flex items-center">
+            <div id="toggleCircle" class="w-6 h-6 bg-white rounded-full shadow-md transform translate-x-6 transition-transform"></div>
+          </button>
+          <span id="labelAnual" class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+            Pago Anual
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-accent-500/10 text-accent-600 border border-accent-500/20">
+              Ahorra 20%
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- Plan 1: Starter -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pymes en despegue</div>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Starter</h3>
+            <p class="text-xs text-slate-500 mt-2">Para empresas de hasta 15 trabajadores que necesitan legalizar su fichaje y ausencias.</p>
+            
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-slate-900 font-heading price-amount" data-monthly="39" data-annual="31">31 €</span>
+              <span class="text-xs text-slate-500 font-medium">/ mes (base)</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">+ 1.80€ / empleado adicional</p>
+
+            <ul class="mt-8 space-y-3 text-xs text-slate-600">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Fichaje diario inalterable (Art. 34.9 ET)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Solicitud y saldo de vacaciones
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Portal del Empleado web y móvil
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Custodia legal 4 años
+              </li>
+              <li class="flex items-center gap-2 text-slate-400">
+                <i data-lucide="x" class="w-4 h-4"></i> Firma electrónica avanzada
+              </li>
+              <li class="flex items-center gap-2 text-slate-400">
+                <i data-lucide="x" class="w-4 h-4"></i> Asistente IA RAG
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <button onclick="openModal('demo')" class="w-full py-3 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 hover:bg-slate-50 transition">
+              Probar 14 días gratis
+            </button>
+          </div>
+        </div>
+
+        <!-- Plan 2: Growth (Recomendado) -->
+        <div class="bg-white rounded-2xl p-8 border-2 border-brand-600 shadow-xl relative flex flex-col justify-between transform md:-translate-y-2">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-600 text-white font-extrabold text-[11px] uppercase tracking-wider shadow">
+            Más Popular en Pymes
+          </div>
+
+          <div>
+            <div class="text-xs font-bold text-brand-600 uppercase tracking-wider">Crecimiento</div>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Growth Pro</h3>
+            <p class="text-xs text-slate-500 mt-2">Para empresas de 15 a 60 empleados que buscan automatización documental y el Asistente IA.</p>
+            
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-slate-900 font-heading price-amount" data-monthly="89" data-annual="71">71 €</span>
+              <span class="text-xs text-slate-500 font-medium">/ mes (base)</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">+ 2.40€ / empleado adicional</p>
+
+            <ul class="mt-8 space-y-3 text-xs text-slate-600">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> <strong>Todo lo incluido en Starter</strong>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> <strong>Asistente IA RAG ilimitado</strong> (BOE + políticas)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Firma electrónica eIDAS con sellado de tiempo
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Flujos multinivel de aprobación de turnos
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Importación guiada CSV y XLSX
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Soporte prioritario en español
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <button onclick="openModal('demo')" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md transition">
+              Comenzar prueba Growth
+            </button>
+          </div>
+        </div>
+
+        <!-- Plan 3: Scale & Enterprise -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">Mediana Empresa</div>
+            <h3 class="text-2xl font-bold text-slate-900 mt-1">Enterprise</h3>
+            <p class="text-xs text-slate-500 mt-2">Para organizaciones con múltiples centros de trabajo, integración con ERP/Nómina o convenio propio.</p>
+            
+            <div class="mt-6 flex items-baseline gap-1">
+              <span class="text-4xl font-extrabold text-slate-900 font-heading price-amount" data-monthly="179" data-annual="143">143 €</span>
+              <span class="text-xs text-slate-500 font-medium">/ mes (base)</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1">Solución personalizada a volumen</p>
+
+            <ul class="mt-8 space-y-3 text-xs text-slate-600">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> <strong>Todo lo incluido en Growth Pro</strong>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Acceso completo a API REST y Webhooks
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Integración personalizada con Nómina (A3, Sage)
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Múltiples CIFs y centros de trabajo
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-4 h-4 text-accent-600"></i> Gestor de cuenta dedicado y SLA garantizado
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-100">
+            <button onclick="openModal('demo')" class="w-full py-3 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 hover:bg-slate-50 transition">
+              Hablar con un consultor
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= PREGUNTAS FRECUENTES (FAQ ACORDEÓN) ================= -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center mb-16">
+        <h2 class="text-xs font-bold tracking-widest text-brand-600 uppercase">Respuestas Claras</h2>
+        <p class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
+          Preguntas frecuentes de directores de RR. HH. y pymes
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        
+        <!-- FAQ 1 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(1)" class="w-full p-5 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base transition">
+            <span>¿Es legalmente vinculante ante una Inspección de Trabajo?</span>
+            <i id="faq-icon-1" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faq-body-1" class="hidden p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed space-y-2">
+            <p><strong>Sí, al 100%.</strong> PeopleFlow HR cumple estrictamente con el artículo 34.9 del Estatuto de los Trabajadores. El sistema genera informes trazables con la hora exacta de entrada, salida y pausas, sin sobrescribir nunca datos originales. Todos los registros se custodian de forma cifrada durante los cuatro años exigidos por ley y pueden exportarse en un clic ante cualquier requerimiento de la ITSS.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(2)" class="w-full p-5 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base transition">
+            <span>¿Cómo funciona el registro de jornada en casos de teletrabajo?</span>
+            <i id="faq-icon-2" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faq-body-2" class="hidden p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed space-y-2">
+            <p>Conforme a la Ley 10/2021 de Trabajo a Distancia (artículo 14), el empleado en remoto tiene la misma obligación de registrar su jornada, pero conservando la flexibilidad acordada. Desde su móvil o navegador, registra el inicio y fin de su actividad. En caso de olvido o error, el empleado solicita una corrección justificada que debe ser validada por su responsable.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3: Geolocalización GPS -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(3)" class="w-full p-5 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base transition">
+            <span class="text-rose-900 flex items-center gap-2">
+              <i data-lucide="map-pin-off" class="w-4 h-4 text-rose-600"></i>
+              ¿Es legal tener geolocalizados a mis empleados mediante GPS o rastrear su móvil?
+            </span>
+            <i id="faq-icon-3" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faq-body-3" class="hidden p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed space-y-2">
+            <p><strong class="text-rose-600">No. Tener a los empleados geolocalizados de forma continua o permanente es TOTALMENTE ILEGAL.</strong></p>
+            <p>El <strong>Artículo 90 de la Ley Orgánica 3/2018 (LOPDGDD)</strong> y el <strong>Artículo 20 bis del Estatuto de los Trabajadores</strong> garantizan el derecho fundamental a la intimidad frente al rastreo. La Agencia Española de Protección de Datos (AEPD) y el Tribunal Supremo prohíben expresamente el seguimiento constante de la ubicación de los trabajadores durante su jornada laboral (y con mayor gravedad en teletrabajo o mediante apps instaladas en sus teléfonos personales).</p>
+            <p><strong>PeopleFlow HR NO realiza seguimiento por GPS ni geolocalización de tus empleados</strong>, protegiendo a tu empresa de sanciones muy graves de la AEPD que pueden alcanzar decenas de miles de euros.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4: Biometría (Huella / Facial) -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(4)" class="w-full p-5 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base transition">
+            <span class="text-rose-900 flex items-center gap-2">
+              <i data-lucide="fingerprint" class="w-4 h-4 text-rose-600"></i>
+              ¿Utilizáis huella dactilar o reconocimiento facial para fichar?
+            </span>
+            <i id="faq-icon-4" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faq-body-4" class="hidden p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed space-y-2">
+            <p><strong class="text-rose-600">No. Fichar mediante huella dactilar o reconocimiento facial está considerado ILEGAL por la AEPD.</strong></p>
+            <p>Según la Guía vinculante de la Agencia Española de Protección de Datos (noviembre de 2023), los datos biométricos son datos de <em>categoría especial (Art. 9 RGPD)</em>. La AEPD dictamina que el registro de jornada no justifica el uso de biometría al existir alternativas menos intrusivas (como contraseñas, tarjetas o portal web). El consentimiento del trabajador en el ámbito laboral no subsana la ilegalidad. PeopleFlow HR utiliza métodos no biométricos 100% legales.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(5)" class="w-full p-5 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base transition">
+            <span>¿Qué validez legal tiene la firma de contratos y anexos?</span>
+            <i id="faq-icon-5" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faq-body-5" class="hidden p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed space-y-2">
+            <p>La plataforma opera bajo el Reglamento (UE) 910/2014 (eIDAS) y la Ley 6/2020 de servicios electrónicos de confianza. Por cada documento firmado se emite un Documento de Evidencias que certifica: identidad autenticada del firmante, sellado de tiempo cualificado, hash criptográfico del contenido y trazabilidad completa del envío.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(6)" class="w-full p-5 text-left bg-slate-50 hover:bg-slate-100 flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base transition">
+            <span>¿Puede el Asistente IA aprobar vacaciones o cambiar contratos por sí solo?</span>
+            <i id="faq-icon-6" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></i>
+          </button>
+          <div id="faq-body-6" class="hidden p-5 text-xs sm:text-sm text-slate-600 bg-white border-t border-slate-100 leading-relaxed space-y-2">
+            <p><strong>Categóricamente no.</strong> El Asistente IA está diseñado bajo el principio de gobernanza humana. Puede guiarte paso a paso, comprobar tu saldo o resolver dudas de convenio, pero la decisión formal de aprobar vacaciones o firmar documentos siempre requiere la acción deliberada y autorizada de una persona física (responsable o RR. HH.).</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="py-20 bg-gradient-to-tr from-brand-900 via-brand-800 to-indigo-900 text-white text-center relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+      <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight font-heading leading-tight">
+        Moderniza los Recursos Humanos de tu pyme hoy mismo.
+      </h2>
+      <p class="text-base sm:text-xl text-brand-100 max-w-2xl mx-auto">
+        Únete a cientos de empresas que ya han eliminado el papeleo y duermen tranquilas sabiendo que cumplen cada artículo de la ley.
+      </p>
+      
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openModal('demo')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-base shadow-xl transition-all duration-200 flex items-center justify-center gap-2">
+          <span>Solicitar Demostración Guiada</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+        <button onclick="openModal('demo')" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-base border border-white/20 backdrop-blur transition">
+          Ver planes y precios
+        </button>
+      </div>
+
+      <div class="pt-8 text-xs text-brand-200 flex items-center justify-center gap-6">
+        <span>✓ 14 días gratis de prueba</span>
+        <span>✓ Asesoría de puesta en marcha</span>
+        <span>✓ Soporte en España</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-slate-900 text-slate-400 py-16 text-xs border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-12">
+        
+        <div class="col-span-2 space-y-4">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <span class="font-heading font-extrabold text-xl text-white">PeopleFlow <span class="text-brand-500">HR</span></span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            La plataforma SaaS española líder para la digitalización integral de personas, registro de jornada legal (art. 34.9 ET), firma electrónica eIDAS y asistencia con IA trazable.
+          </p>
+          <div class="flex items-center gap-2 text-[11px] text-slate-500">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Servidores en la Unión Europea (RGPD 100%)
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Módulos</h4>
+          <ul class="space-y-2">
+            <li><a href="#modulos" class="hover:text-white transition">Control de Jornada</a></li>
+            <li><a href="#modulos" class="hover:text-white transition">Vacaciones y Turnos</a></li>
+            <li><a href="#modulos" class="hover:text-white transition">Firma Electrónica</a></li>
+            <li><a href="#asistente-ia" class="hover:text-white transition">Asistente IA RAG</a></li>
+            <li><a href="#modulos" class="hover:text-white transition">Importación CSV/XLSX</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Marco Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430" target="_blank" rel="noopener" class="hover:text-white transition">Estatuto art. 34.9</a></li>
+            <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2021-11472" target="_blank" rel="noopener" class="hover:text-white transition">Ley 10/2021 Teletrabajo</a></li>
+            <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2020-14046" target="_blank" rel="noopener" class="hover:text-white transition">Ley 6/2020 eIDAS</a></li>
+            <li><a href="https://www.aepd.es" target="_blank" rel="noopener" class="hover:text-white transition">Criterio AEPD</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white uppercase tracking-wider text-[11px] mb-3">Empresa</h4>
+          <ul class="space-y-2">
+            <li><a href="#precios" class="hover:text-white transition">Planes y Precios</a></li>
+            <li><a href="#calculadora" class="hover:text-white transition">Calculadora ROI</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Centro de Ayuda</a></li>
+            <li><button onclick="openModal('demo')" class="hover:text-white text-left transition">Contacto Comercial</button></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-4">
+        <div>
+          © 2026 PeopleFlow HR España, S.L. Todos los derechos reservados.
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="#" class="hover:text-slate-400 transition">Aviso Legal</a>
+          <a href="#" class="hover:text-slate-400 transition">Política de Privacidad</a>
+          <a href="#" class="hover:text-slate-400 transition">Política de Cookies</a>
+          <a href="#" class="hover:text-slate-400 transition">Seguridad RGPD</a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: SOLICITAR DEMO / REGISTRO ================= -->
+  <div id="modalDemo" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <button onclick="closeModal('demo')" aria-label="Cerrar ventana" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-left mb-6">
+        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-3 font-bold">
+          <i data-lucide="calendar" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 font-heading">Solicitar Demostración Personalizada</h3>
+        <p class="text-xs text-slate-500 mt-1">Un consultor especialista en pymes te mostrará cómo adaptar PeopleFlow HR a tu empresa.</p>
+      </div>
+
+      <form onsubmit="handleDemoSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nombre y Apellidos</label>
+          <input type="text" required placeholder="Ej: Laura Gómez" class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Email Profesional</label>
+            <input type="email" required placeholder="laura@empresa.com" class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Teléfono</label>
+            <input type="tel" required placeholder="+34 600 000 000" class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nombre de la Empresa</label>
+            <input type="text" required placeholder="Mi Empresa S.L." class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Número de Empleados</label>
+            <select class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+              <option>1 a 15 empleados</option>
+              <option>16 a 50 empleados</option>
+              <option>51 a 100 empleados</option>
+              <option>Más de 100 empleados</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-2 pt-2">
+          <input type="checkbox" required id="privacyCheck" class="rounded mt-0.5 text-brand-600 focus:ring-brand-500">
+          <label for="privacyCheck" class="text-[11px] text-slate-500 leading-tight">
+            Acepto la <a href="#" class="text-brand-600 underline">política de privacidad</a> y el tratamiento de datos para la demostración.
+          </label>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition mt-2">
+          Confirmar y Reservar Demostración
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: LOGIN / ACCESO CLIENTES ================= -->
+  <div id="modalLogin" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-200">
+      
+      <button onclick="closeModal('login')" aria-label="Cerrar ventana" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 p-1">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-xl bg-brand-100 text-brand-600 mx-auto flex items-center justify-center mb-3">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900 font-heading">Acceso PeopleFlow</h3>
+        <p class="text-xs text-slate-500 mt-1">Introduce tus credenciales corporativas</p>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Correo Electrónico</label>
+          <input type="email" value="demo@pyme.es" required class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Contraseña</label>
+          <input type="password" value="••••••••••••" required class="w-full p-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-600">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition">
+          Entrar a mi portal
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 pointer-events-none space-y-2"></div>
+
+  <!-- ================= JAVASCRIPT LÓGICA ================= -->
+  <script>
+    // Inicializar Iconos Lucide
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Reloj en Vivo para el simulador de fichaje
+    function updateLiveClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) clockEl.innerText = `${hours}:${minutes}:${seconds}`;
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    // ================= MODALES =================
+    function openModal(id) {
+      if (id === 'demo') document.getElementById('modalDemo').classList.remove('hidden');
+      if (id === 'login') document.getElementById('modalLogin').classList.remove('hidden');
+    }
+    function closeModal(id) {
+      if (id === 'demo') document.getElementById('modalDemo').classList.add('hidden');
+      if (id === 'login') document.getElementById('modalLogin').classList.add('hidden');
+    }
+
+    function handleDemoSubmit(e) {
+      e.preventDefault();
+      closeModal('demo');
+      showToast("¡Solicitud recibida con éxito! Te contactaremos en menos de 2 horas hábiles.", "success");
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      closeModal('login');
+      showToast("Redirigiendo a tu espacio de trabajo PeopleFlow...", "info");
+    }
+
+    // ================= NOTIFICACIONES TOAST =================
+    function showToast(message, type = "info") {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white';
+      toast.className = `${bg} px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 50);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // ================= DEMO SHOWCASE TABS =================
+    function switchTab(tabId) {
+      document.querySelectorAll('.demo-tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.querySelectorAll('.demo-tab-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-brand-600', 'text-white', 'border-brand-600');
+        btn.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'bg-brand-600', 'text-white', 'border-brand-600');
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+      }
+
+      const activePanel = document.getElementById(`tab-content-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    // ================= SIMULADOR DE FICHAJE =================
+    let fichajeActivo = false;
+    let horaEntradaGuardada = "";
+
+    function simularFichaje(tipo) {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString();
+      const dateStr = now.toLocaleDateString();
+      const logBox = document.getElementById('logTrazabilidad');
+      const statusBadge = document.getElementById('fichajeStatusBadge');
+      const feedback = document.getElementById('fichajeFeedback');
+      const btnEntrada = document.getElementById('btnEntrada');
+      const btnSalida = document.getElementById('btnSalida');
+
+      if (logBox.innerText.includes('Esperando interacción')) {
+        logBox.innerHTML = '';
+      }
+
+      if (tipo === 'entrada') {
+        fichajeActivo = true;
+        horaEntradaGuardada = timeStr;
+        btnEntrada.disabled = true;
+        btnEntrada.className = "px-6 py-3 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed flex items-center gap-2";
+        btnSalida.disabled = false;
+        btnSalida.className = "px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow flex items-center gap-2 transition";
+        statusBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+        statusBadge.innerHTML = "🟢 Jornada en Curso";
+        feedback.innerHTML = `<span class="text-emerald-600 font-semibold">Entrada registrada con éxito a las ${timeStr}.</span>`;
+
+        logBox.innerHTML += `
+          <div class="text-emerald-400">
+            [${timeStr}] EVENTO_ENTRADA: Empleado ID #042 | Origen: WebApp | IP: 88.12.94.10 | Hash SHA256 validado.
+          </div>
+        `;
+        showToast("Fichaje de entrada registrado y auditado conforme al art. 34.9 ET", "success");
+      } else {
+        fichajeActivo = false;
+        btnEntrada.disabled = false;
+        btnEntrada.className = "px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow flex items-center gap-2 transition";
+        btnSalida.disabled = true;
+        btnSalida.className = "px-6 py-3 rounded-xl bg-slate-300 text-slate-500 font-bold text-sm cursor-not-allowed flex items-center gap-2";
+        statusBadge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800";
+        statusBadge.innerHTML = "⚪ Jornada Finalizada";
+        feedback.innerHTML = `<span class="text-slate-600">Salida registrada a las ${timeStr}. Jornada custodiada para 4 años.</span>`;
+
+        logBox.innerHTML += `
+          <div class="text-rose-400">
+            [${timeStr}] EVENTO_SALIDA: Empleado ID #042 | Origen: WebApp | Tramo: ${horaEntradaGuardada} - ${timeStr} | Cerrado y sellado.
+          </div>
+        `;
+        showToast("Fichaje de salida completado.", "info");
+      }
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    // ================= SIMULADOR WORKFLOW VACACIONES =================
+    function solicitarVacaciones() {
+      const dias = parseInt(document.getElementById('numDiasSolicitados').value) || 1;
+      const tipo = document.getElementById('tipoAusencia').value;
+      const saldoEl = document.getElementById('saldoDias');
+      let saldo = parseInt(saldoEl.innerText) || 22;
+
+      if (dias > saldo) {
+        showToast("Error: No dispones de saldo suficiente para esta solicitud.", "error");
+        return;
+      }
+
+      document.getElementById('wfPaso1').innerHTML = `<span class="text-emerald-600 font-bold">Solicitud enviada: ${dias} días (${tipo})</span>`;
+      
+      const circle2 = document.getElementById('wfCircle2');
+      const paso2 = document.getElementById('wfPaso2');
+      circle2.className = "w-7 h-7 rounded-full bg-amber-100 text-amber-700 font-bold flex items-center justify-center text-xs";
+      paso2.innerHTML = `<span class="text-amber-600 font-semibold animate-pulse">Notificación enviada a Manager (Revisando cobertura de equipo...)</span>`;
+
+      setTimeout(() => {
+        circle2.className = "w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs";
+        paso2.innerHTML = `<span class="text-emerald-600 font-bold">Aprobado por Responsable (Sin solapamientos)</span>`;
+        
+        const circle3 = document.getElementById('wfCircle3');
+        const paso3 = document.getElementById('wfPaso3');
+        circle3.className = "w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs";
+        paso3.innerHTML = `<span class="text-emerald-600 font-bold">Registrado en Calendario Oficial de la Empresa</span>`;
+        
+        saldo -= dias;
+        saldoEl.innerText = saldo;
+        showToast(`¡Solicitud aprobada con éxito! Tu nuevo saldo es de ${saldo} días.`, "success");
+      }, 1500);
+    }
+
+    // ================= SIMULADOR FIRMA DIGITAL =================
+    function firmarDocumentoDemo() {
+      const status = document.getElementById('firmaStatus');
+      const badge = document.getElementById('firmaBadge');
+      const evidencias = document.getElementById('evidenciasBody');
+
+      status.innerHTML = `<span class="text-indigo-600 font-bold">Verificando firma criptográfica...</span>`;
+
+      setTimeout(() => {
+        badge.className = "text-emerald-400 text-[10px] font-bold";
+        badge.innerText = "FIRMADO Y SELLADO";
+        status.innerHTML = `<span class="text-emerald-600 font-bold">✓ Documento firmado legalmente conforme a Ley 6/2020. Copia descargable generada.</span>`;
+
+        evidencias.innerHTML = `
+          <div class="text-emerald-400">• Identidad firmante: Carlos Morales (OTP 849201 verificado)</div>
+          <div class="text-emerald-400">• Sellado de tiempo cualificado: ${new Date().toISOString()}</div>
+          <div class="text-emerald-400">• Huella SHA-256: 7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069</div>
+          <div class="text-emerald-400">• Certificado de custodia generado con valor probatorio pleno</div>
+        `;
+        showToast("Firma completada con informe de evidencias eIDAS", "success");
+      }, 1000);
+    }
+
+    // ================= SIMULADOR VALIDACIÓN CSV =================
+    function simularValidacionCSV() {
+      const report = document.getElementById('csvValidationReport');
+      report.innerHTML = `<span class="text-brand-600 font-semibold animate-pulse">Comprobando estructura UTF-8, correos y centros...</span>`;
+
+      setTimeout(() => {
+        document.getElementById('valRow1').innerHTML = `<span class="text-emerald-600 font-bold">✓ Válido</span>`;
+        document.getElementById('valRow2').innerHTML = `<span class="text-emerald-600 font-bold">✓ Válido</span>`;
+        document.getElementById('valRow3').innerHTML = `<span class="text-emerald-600 font-bold">✓ Válido</span>`;
+
+        report.className = "p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 space-y-1";
+        report.innerHTML = `
+          <div class="font-bold">✓ Validación superada en Sandbox: 3 registros listos para alta.</div>
+          <div>Cero duplicados detectados • Formato de fecha coherente • Departamentos existentes asignados.</div>
+        `;
+        showToast("Validación completada: 100% de registros aptos para importar", "success");
+      }, 1200);
+    }
+
+    // ================= CALCULADORA INTERACTIVA DE ROI =================
+    function recalcularROI() {
+      const emp = parseInt(document.getElementById('sliderEmployees').value);
+      const cost = parseInt(document.getElementById('sliderCost').value);
+
+      document.getElementById('sliderValueEmployees').innerText = `${emp} empleados`;
+      document.getElementById('sliderValueCost').innerText = `${cost} € / hora`;
+
+      // 4.5 horas dedicadas a tareas manuales de RRHH al mes por empleado
+      // Con PeopleFlow se ahorra el 80% de ese tiempo
+      const horasAhorradasMes = Math.round(emp * 1.2);
+      const horasAhorradasAno = horasAhorradasMes * 12;
+      const eurosAhorroAno = horasAhorradasAno * cost;
+
+      document.getElementById('resHorasAhorro').innerText = `${horasAhorradasMes} horas / mes`;
+      document.getElementById('resAhorroEuros').innerText = `${eurosAhorroAno.toLocaleString('es-ES')} €`;
+    }
+    recalcularROI();
+
+    // ================= BILLING TOGGLE (ANUAL / MENSUAL) =================
+    let isAnnual = true;
+    function toggleBilling() {
+      isAnnual = !isAnnual;
+      const circle = document.getElementById('toggleCircle');
+      const amounts = document.querySelectorAll('.price-amount');
+
+      if (isAnnual) {
+        circle.classList.add('translate-x-6');
+        circle.classList.remove('translate-x-0');
+        amounts.forEach(el => {
+          el.innerText = `${el.getAttribute('data-annual')} €`;
+        });
+      } else {
+        circle.classList.remove('translate-x-6');
+        circle.classList.add('translate-x-0');
+        amounts.forEach(el => {
+          el.innerText = `${el.getAttribute('data-monthly')} €`;
+        });
+      }
+    }
+
+    // ================= FAQ ACORDEÓN =================
+    function toggleFaq(id) {
+      const body = document.getElementById(`faq-body-${id}`);
+      const icon = document.getElementById(`faq-icon-1`);
+      const targetIcon = document.getElementById(`faq-icon-${id}`);
+
+      const isHidden = body.classList.contains('hidden');
+      document.querySelectorAll('[id^="faq-body-"]').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('[id^="faq-icon-"]').forEach(el => el.classList.remove('rotate-180'));
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        if (targetIcon) targetIcon.classList.add('rotate-180');
+      }
+    }
+
+    // ================= CONSULTORIO INTELIGENTE: BASE DE CONOCIMIENTO & NLP =================
+    
+    // Preguntas por categoría para las píldoras de sugerencias
+    const categoryQuestions = {
+      todos: [
+        "🚨 ¿Es legal tener geolocalizados a mis empleados por GPS?",
+        "🕒 ¿Cómo fichar mi jornada diaria?",
+        "👁️ ¿Por qué la AEPD prohíbe fichar con huella dactilar?",
+        "🚫 ¿Puede la empresa obligarme a usar mi móvil personal para fichar?",
+        "📵 ¿Es legal que me envíen WhatsApps fuera de mi horario laboral?",
+        "🏡 ¿Puedo fichar si teletrabajo?",
+        "⚖️ ¿Cuánto tiempo se guardan los registros?",
+        "✍️ ¿Cómo firmo mi contrato de trabajo?",
+        "🌴 ¿Quién aprueba mis vacaciones?",
+        "💰 ¿Cuánto cuesta PeopleFlow HR?"
+      ],
+      jornada: [
+        "🚨 ¿Es legal rastrear la ubicación GPS de un empleado?",
+        "🕒 ¿Cómo fichar mi jornada diaria?",
+        "⚠️ ¿Qué hago si olvidé fichar hoy?",
+        "☕ ¿Es obligatorio registrar las pausas para café o comida?",
+        "⏱️ ¿Cómo se controlan y pagan las horas extras?",
+        "📱 ¿Puedo fichar desde el móvil o en teletrabajo?",
+        "🔒 ¿Puede el responsable modificar mis fichajes sin aviso?"
+      ],
+      vacaciones: [
+        "🌴 ¿Cuántos días de vacaciones me corresponden al año?",
+        "🚫 ¿Puede la empresa imponerme unilateralmente todas las vacaciones?",
+        "👥 ¿Quién aprueba mis vacaciones en la empresa?",
+        "⏳ ¿Si la solicitud está pendiente puedo ausentarme?",
+        "🏥 ¿Cómo justifico una baja médica o incapacidad temporal?",
+        "👶 ¿Cuánto dura el permiso por maternidad o paternidad?",
+        "📋 ¿Qué permisos retribuidos reconoce la ley (ingreso, mudanza)?"
+      ],
+      firma: [
+        "✍️ ¿Cómo firmo mi contrato o anexo laboral?",
+        "⚖️ ¿Qué validez jurídica tiene la firma electrónica ante un juez?",
+        "🔑 ¿Necesito tener instalado certificado digital?",
+        "📲 ¿Cómo funciona la verificación por SMS o código OTP?",
+        "📄 ¿Dónde puedo descargar mi copia firmada y justificante?"
+      ],
+      ley: [
+        "🚨 ¿Es legal tener geolocalizados a mis empleados por GPS?",
+        "👁️ ¿Por qué la AEPD prohíbe el control horario por huella dactilar?",
+        "🚫 ¿Puede la empresa espiar la pantalla o activar la webcam en teletrabajo?",
+        "📱 ¿Puede la empresa obligarme a usar mi teléfono personal para fichar?",
+        "📵 ¿Es legal que me envíen WhatsApps o llamen fuera de mi horario laboral?",
+        "🚨 ¿Qué multas impone la Inspección de Trabajo por no registrar la jornada?",
+        "📜 ¿Qué exige exactamente el Art. 34.9 del Estatuto de los Trabajadores?",
+        "📁 ¿Es legal seguir usando hojas de papel o Excel para fichar?",
+        "💻 ¿Qué dice la Ley 10/2021 sobre el trabajo a distancia?"
+      ],
+      precios: [
+        "💰 ¿Cuánto cuesta PeopleFlow HR y qué planes existen?",
+        "🎁 ¿Cómo puedo activar la prueba gratis de 14 días?",
+        "🏷️ ¿Cómo funciona el descuento del 20% por pago anual?",
+        "🚀 ¿Qué incluye el plan Growth Pro?",
+        "🔌 ¿Se integra con programas de nóminas como A3 o Sage?"
+      ]
+    };
+
+    function setCategory(catKey) {
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.remove('active', 'bg-indigo-600', 'text-white', 'border-indigo-500');
+        btn.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
+      });
+
+      const activeBtn = document.getElementById(`cat-${catKey}`);
+      if (activeBtn) {
+        activeBtn.classList.add('active', 'bg-indigo-600', 'text-white', 'border-indigo-500');
+        activeBtn.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
+      }
+
+      const container = document.getElementById('categoryPillsContainer');
+      const questions = categoryQuestions[catKey] || categoryQuestions.todos;
+      
+      container.innerHTML = questions.map(q => `
+        <button onclick="askPreset('${q.replace(/'/g, "\\'")}')" class="text-xs bg-slate-700/80 hover:bg-slate-600 text-slate-200 px-3 py-1.5 rounded-full border border-slate-600 hover:border-indigo-400 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>${q}</span>
+        </button>
+      `).join('');
+    }
+
+    // Inicializar preguntas por defecto
+    setCategory('todos');
+
+    // Desplazarse al chat y poner foco
+    function scrollToChatAndFocus() {
+      const section = document.getElementById('preguntas-respuestas');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const input = document.getElementById('chatInput');
+          if (input) input.focus();
+        }, 600);
+      }
+    }
+
+    // BASE DE CONOCIMIENTO EXTENSA
+    const comprehensiveKnowledge = [
+      {
+        id: 'saludo',
+        keywords: ['hola', 'buenos dias', 'buenas tardes', 'buenas noches', 'que tal', 'hey', 'saludos', 'hola buenas'],
+        title: 'Saludo inicial',
+        badge: 'Asistente PeopleFlow HR',
+        source: 'Atención al Cliente PeopleFlow',
+        answer: '¡Hola! Es un placer saludarte. Soy el <strong>Asistente Inteligente de PeopleFlow HR</strong>. Estoy aquí para resolver al instante cualquier pregunta que tengas sobre el software, cómo fichar, teletrabajo, vacaciones, firma de contratos, multas de la Inspección de Trabajo o precios.<br><br>¿Qué te gustaría saber hoy?',
+        followUps: ['¿Cómo ficho mi jornada diaria?', '¿Qué multas hay por no fichar?', '¿Cuánto cuesta PeopleFlow?']
+      },
+      {
+        id: 'identidad',
+        keywords: ['quien eres', 'como te llamas', 'que haces', 'que sabes hacer', 'para que sirves', 'que eres'],
+        title: 'Identidad del Asistente',
+        badge: 'IA Especializada en RR. HH.',
+        source: 'Documentación Operativa PeopleFlow HR',
+        answer: 'Soy el <strong>Asistente Virtual de PeopleFlow HR</strong>, una inteligencia artificial entrenada con la base de conocimiento normativa de España (Estatuto de los Trabajadores, Ley de Teletrabajo, eIDAS, directrices AEPD) y los manuales del software.<br><br>Mi objetivo es darte <strong>respuestas directas, trazables y fiables</strong> para que tu empresa gestione sus recursos humanos con total tranquilidad jurídica y sin perder tiempo.',
+        followUps: ['¿Qué es PeopleFlow HR?', '¿Cómo registro la jornada?', 'Ver planes y precios']
+      },
+      {
+        id: 'que_es_peopleflow',
+        keywords: ['que es peopleflow', 'que hace la empresa', 'a que os dedicais', 'por que contratar', 'ventajas'],
+        title: 'Qué es PeopleFlow HR',
+        badge: 'Software SaaS para Pymes',
+        source: 'PeopleFlow HR España',
+        answer: '<strong>PeopleFlow HR</strong> es una plataforma SaaS B2B en la nube diseñada específicamente para que las pequeñas y medianas empresas españolas automaticen su departamento de personas:<br><br>• <strong>Registro horario legal:</strong> Entrada, salida y pausas (Art. 34.9 ET) con custodia de 4 años.<br>• <strong>Vacaciones y ausencias:</strong> Calendarios compartidos y flujos de aprobación automáticos.<br>• <strong>Firma digital eIDAS:</strong> Contratos y anexos con plena validez judicial.<br>• <strong>Portal del Empleado:</strong> Web y móvil para que tu equipo autogestione sus trámites.<br>• <strong>Asistente IA:</strong> Consultas laborales inmediatas 24/7.',
+        followUps: ['¿Cómo ficho en teletrabajo?', '¿Cuánto cuesta el software?', 'Probar 14 días gratis']
+      },
+      {
+        id: 'fichar_jornada',
+        keywords: ['como registro', 'como fichar', 'mi jornada', 'registrar entrada', 'salida', 'marcar horas', 'registro horario', 'fichaje'],
+        title: 'Registro de Jornada',
+        badge: 'Art. 34.9 Estatuto de los Trabajadores',
+        source: 'Real Decreto Legislativo 2/2015 / Manual PeopleFlow',
+        answer: 'Registrar tu jornada en PeopleFlow es muy fácil y rápido:<br><br>1. Entra en tu <strong>Portal del Empleado</strong> (desde tu ordenador o navegador móvil).<br>2. Accede a la sección <strong>"Mi jornada"</strong>.<br>3. Pulsa el botón verde <strong>"Entrada"</strong> al empezar tu actividad laboral.<br>4. Al terminar el día, pulsa el botón rojo <strong>"Salida"</strong>.<br><br>Si tu política de empresa lo requiere, también puedes registrar pausas (comida, descanso). El sistema guarda hora exacta, fecha e IP de forma <em>inalterable</em> para cumplir al 100% ante la Inspección.',
+        followUps: ['¿Qué pasa si olvido fichar?', '¿Puedo fichar en teletrabajo?', '¿Es obligatorio fichar pausas?']
+      },
+      {
+        id: 'olvido_fichar',
+        keywords: ['olvido', 'olvide fichar', 'rectificar', 'corregir fichaje', 'modificar hora', 'error fichaje', 'me he equivocado'],
+        title: 'Corrección de Fichajes',
+        badge: 'Trazabilidad Legal Garantizada',
+        source: 'Criterio Técnico Inspección de Trabajo ITSS',
+        answer: 'Si olvidaste fichar o introdujiste un tramo erróneo, <strong>no te preocupes</strong>:<br><br>1. En la pantalla <em>Mi jornada</em>, pulsa en <strong>"Solicitar corrección"</strong>.<br>2. Selecciona la fecha afectada, la hora real y el motivo del olvido.<br>3. Tu responsable directo recibirá una notificación para aprobar o denegar la solicitud.<br><br>⚠️ <strong>Regla de oro:</strong> Los fichajes originales <em>nunca se sobrescriben ni borran</em>. El sistema mantiene un historial completo auditable exigido por la Inspección de Trabajo.',
+        followUps: ['¿Puede mi jefe cambiar mis horas?', '¿Cuánto tiempo se guardan los datos?', '¿Y si teletrabajo?']
+      },
+      {
+        id: 'teletrabajo',
+        keywords: ['teletrabajo', 'remoto', 'casa', 'a distancia', 'ley 10/2021', 'trabajar desde casa'],
+        title: 'Control de Horario en Teletrabajo',
+        badge: 'Ley 10/2021 Art. 14',
+        source: 'BOE: Ley 10/2021 de Trabajo a Distancia',
+        answer: '<strong>Sí, el registro horario es totalmente obligatorio en teletrabajo.</strong><br><br>Conforme al <em>Artículo 14 de la Ley 10/2021</em>, el sistema debe reflejar con fidelidad el tiempo dedicado a la actividad laboral, incluidos inicio y finalización.<br><br>La modalidad remota <strong>no elimina la obligación de registro ni limita la flexibilidad acordada</strong> en tu acuerdo individual o convenio. Con PeopleFlow puedes fichar desde cualquier lugar con un solo clic garantizando además tu derecho a la desconexión digital.',
+        followUps: ['¿Qué es el derecho a la desconexión?', '¿Se puede usar geolocalización?', '¿Cómo ficho desde el móvil?']
+      },
+      {
+        id: 'pausas_descanso',
+        keywords: ['pausas', 'descansos', 'cafe', 'comida', 'tabaco', 'fumar', 'bocadillo', '15 minutos', '6 horas'],
+        title: 'Registro de Pausas y Descansos',
+        badge: 'Estatuto de los Trabajadores Art. 34.4',
+        source: 'Real Decreto Legislativo 2/2015',
+        answer: 'El Estatuto de los Trabajadores establece que en jornadas continuadas de <strong>más de 6 horas</strong>, debe haber un descanso mínimo obligatorio de <strong>15 minutos</strong> (que se considera tiempo de trabajo efectivo si así lo fija el convenio).<br><br>En PeopleFlow:<br>• Puedes registrar pausas para comida, café o descansos personales si tu empresa o convenio lo exige.<br>• Si las pausas no son computables como trabajo, el sistema las descuenta automáticamente del cálculo diario.',
+        followUps: ['¿Cómo se computan las horas extras?', '¿Qué multas hay si no ficho?', '¿Cómo solicito vacaciones?']
+      },
+      {
+        id: 'horas_extras',
+        keywords: ['horas extras', 'horas extraordinarias', '80 horas', 'exceso de jornada', 'como se pagan', 'limite anual'],
+        title: 'Horas Extraordinarias',
+        badge: 'Estatuto de los Trabajadores Art. 35',
+        source: 'BOE: RDL 2/2015, art. 35',
+        answer: 'El registro horario es la prueba clave para contabilizar las horas extraordinarias:<br><br>• <strong>Límite legal:</strong> Máximo <strong>80 horas extras al año</strong> por trabajador (salvo fuerza mayor).<br>• <strong>Compensación:</strong> Deben retribuirse según convenio o compensarse con descanso retribuido dentro de los 4 meses siguientes.<br>• <strong>Auditoría:</strong> En PeopleFlow el sistema detecta excesos de jornada y genera un informe mensual desglosado para el empleado y la representación legal de los trabajadores.',
+        followUps: ['¿Qué multas impone la Inspección?', '¿Cuánto tiempo se guardan los datos?', 'Ver módulo de jornada']
+      },
+      {
+        id: 'multas_inspeccion',
+        keywords: ['multa', 'multas', 'sancion', 'sanciones', 'inspeccion de trabajo', 'itss', '7500', 'lisos', 'castigo'],
+        title: 'Multas de la Inspección de Trabajo',
+        badge: 'Ley LISOS Art. 7.5',
+        source: 'Ley sobre Infracciones y Sanciones en el Orden Social',
+        answer: 'No llevar el registro de jornada o llevarlo de forma incorrecta es considerado una <strong>infracción grave</strong> por la Inspección de Trabajo:<br><br>• <strong>Multa económica:</strong> De <strong>751 € hasta 7.500 €</strong> por centro de trabajo (la reforma laboral prevé sanciones de hasta 10.000 € por trabajador afectado).<br>• <strong>Presunción de jornada completa:</strong> Si no hay registro en contratos a tiempo parcial, la ley presume automáticamente que el trabajador está a jornada completa con obligación de pagar cotizaciones retroactivas.<br><br>✅ Con PeopleFlow generas el informe oficial para el inspector en 1 clic.',
+        followUps: ['¿Por qué no usar Excel o papel?', '¿Cuánto tiempo hay que guardar los datos?', '¿Cuánto cuesta el software?']
+      },
+      {
+        id: 'custodia_4_anos',
+        keywords: ['cuanto tiempo', 'guardan', 'guardar', 'conservar', '4 anos', 'cuatro anos', 'cuatro años', 'historico'],
+        title: 'Plazo Legal de Conservación de Fichajes',
+        badge: 'Custodia Obligatoria 4 Años',
+        source: 'Estatuto de los Trabajadores Art. 34.9',
+        answer: 'La ley exige de manera explícita que la empresa <strong>conserve los registros de jornada durante al menos cuatro (4) años</strong>.<br><br>Durante este periodo deben estar permanentemente a disposición de:<br>1. Las personas trabajadoras.<br>2. Sus representantes legales (comité de empresa o delegados).<br>3. La Inspección de Trabajo y Seguridad Social (ITSS).<br><br>PeopleFlow garantiza la custodia digital cifrada en la nube durante 4 años completos.',
+        followUps: ['¿Cómo se genera el informe de inspección?', '¿Quién puede ver mis fichajes?', '¿Dónde se alojan los servidores?']
+      },
+      {
+        id: 'vacaciones_dias',
+        keywords: ['cuantos dias vacaciones', 'dias de vacaciones', 'vacaciones anuales', '30 dias', '22 laborables', 'devengo'],
+        title: 'Días de Vacaciones por Ley',
+        badge: 'Estatuto de los Trabajadores Art. 38',
+        source: 'BOE: RDL 2/2015, art. 38',
+        answer: 'Por ley, todo trabajador tiene derecho a un mínimo de <strong>30 días naturales</strong> (o <strong>22 días laborables</strong>) de vacaciones retribuidas por cada año completo trabajado.<br><br>• <strong>Devengo:</strong> Se generan a razón de unos 2.5 días naturales (o 1.8 días laborables) por mes trabajado.<br>• <strong>Fijación de fechas:</strong> Se acuerdan entre la empresa y el trabajador conforme al convenio colectivo.<br>• <strong>Preaviso:</strong> El calendario de vacaciones debe conocerse al menos <strong>2 meses antes</strong> del inicio del disfrute.',
+        followUps: ['¿Quién aprueba las vacaciones?', '¿Puedo ausentarme si está pendiente?', '¿Cómo se calculan en PeopleFlow?']
+      },
+      {
+        id: 'vacaciones_aprobacion',
+        keywords: ['quien aprueba', 'quien aprueba mis vacaciones', 'quien autoriza mis vacaciones', 'quien aprueba las vacaciones', 'cadena de aprobacion', 'mi jefe deniega', 'autorizacion vacaciones', 'silencio positivo'],
+        title: 'Circuito de Aprobación de Vacaciones',
+        badge: 'Workflow Multinivel',
+        source: 'Manual de Políticas PeopleFlow HR',
+        answer: 'En PeopleFlow la aprobación sigue el organigrama configurado por tu empresa:<br><br>1. <strong>Empleado:</strong> Elige fechas en el calendario y revisa su saldo disponible.<br>2. <strong>Responsable Directo:</strong> Valida que no haya solapamientos críticos en el equipo.<br>3. <strong>RR. HH.:</strong> Registro final en nóminas y calendario oficial.<br><br>⚠️ <strong>Muy importante:</strong> Una solicitud en estado <em>pendiente</em> <strong>no</strong> constituye autorización para ausentarte. Solo cuando figura como "Aprobada" se considera formalizada.',
+        followUps: ['¿Puede el asistente aprobar mis vacaciones?', '¿Cómo solicito una baja médica?', '¿Qué pasa si mi jefe no responde?']
+      },
+      {
+        id: 'bajas_permisos',
+        keywords: ['baja medica', 'incapacidad temporal', 'it', 'justificante', 'permiso retribuido', 'mudanza', 'matrimonio', 'familiar'],
+        title: 'Bajas Médicas y Permisos Retribuidos',
+        badge: 'RDL 5/2023 & Estatuto Art. 37',
+        source: 'BOE: Real Decreto-ley 5/2023',
+        answer: 'La legislación española reconoce permisos retribuidos esenciales:<br><br>• <strong>5 días:</strong> Por hospitalización, accidente, enfermedad grave o intervención quirúrgica de familiares (hasta 2º grado).<br>• <strong>15 días naturales:</strong> Por matrimonio o registro de pareja de hecho.<br>• <strong>2 días:</strong> Por fallecimiento de familiar (ampliable a 4 si hay desplazamiento).<br>• <strong>1 día:</strong> Por traslado de domicilio habitual (mudanza).<br><br>💡 <em>Bajas médicas:</em> Ya no es necesario entregar el parte físico a la empresa; la Seguridad Social lo comunica telemáticamente, pero debes notificar tu ausencia en PeopleFlow adjuntando el justificante.',
+        followUps: ['¿Cómo pido un permiso en la plataforma?', '¿Cuánto dura la maternidad/paternidad?', '¿Cómo ficho después de volver?']
+      },
+      {
+        id: 'maternidad_paternidad',
+        keywords: ['maternidad', 'paternidad', 'nacimiento', '16 semanas', 'lactancia', 'bebe', 'hijo'],
+        title: 'Permiso de Nacimiento y Cuidado (Maternidad/Paternidad)',
+        badge: 'Estatuto de los Trabajadores Art. 48',
+        source: 'Seguridad Social / BOE',
+        answer: 'El permiso por nacimiento y cuidado de menor es de <strong>16 semanas</strong> tanto para la madre biológica como para el otro progenitor (igual e intransferible):<br><br>• Las <strong>primeras 6 semanas</strong> son obligatorias e ininterrumpidas inmediatamente después del parto.<br>• Las <strong>10 semanas restantes</strong> pueden disfrutarse a jornada completa o parcial en periodos semanales durante los primeros 12 meses.<br>• Además, existe el permiso de lactancia hasta que el hijo cumpla 9 meses (1 hora diaria o acumulable en jornadas completas).',
+        followUps: ['¿Cómo se registra en PeopleFlow?', '¿Qué permisos retribuidos hay?', 'Ver módulo de ausencias']
+      },
+      {
+        id: 'firma_digital',
+        keywords: ['como firmo', 'firmar contrato', 'firma digital', 'firma electronica', 'validez legal', 'juez', 'eidas', 'ley 6/2020'],
+        title: 'Firma Electrónica de Contratos',
+        badge: 'Reglamento (UE) 910/2014 & Ley 6/2020',
+        source: 'eIDAS Unión Europea / Ley 6/2020 de Confianza',
+        answer: 'La firma en PeopleFlow cuenta con <strong>plena validez jurídica vinculante</strong> en toda la Unión Europea:<br><br>1. Recibes un aviso con enlace seguro por correo o en tu portal.<br>2. Se verifica tu identidad mediante código OTP (segundo factor SMS/email).<br>3. Revisas el contrato o documento y completas la firma con tu dedo o ratón.<br>4. El sistema sella el archivo con un <strong>certificado de evidencias SHA-256</strong> y sellado temporal cualificado (RFC 3161).<br><br>⚖️ Este informe probatorio es admisible en sede judicial con fuerza legal equivalente a la firma manuscrita.',
+        followUps: ['¿Necesito certificado digital en mi PC?', '¿Puedo firmar desde el móvil?', '¿Qué documentos se pueden firmar?']
+      },
+      {
+        id: 'biometria_aepd',
+        keywords: ['huella', 'facial', 'biometria', 'camara', 'aepd', 'huella dactilar', 'reconocimiento facial'],
+        title: 'Prohibición de Biometría (Criterio AEPD)',
+        badge: 'Criterio Estricto AEPD',
+        source: 'Guía AEPD sobre Control de Presencia Biométrico',
+        answer: '<strong>PeopleFlow no utiliza ni recomienda el control horario biométrico (huella o cara).</strong><br><br>La Agencia Española de Protección de Datos (AEPD) considera los datos biométricos como <em>categoría especial de alto riesgo</em>. Salvo circunstancias excepcionales donde no exista ningún medio alternativo, su uso para control laboral está prohibido y acarrea <strong>multas millonarias del RGPD</strong>.<br><br>PeopleFlow utiliza métodos 100% legales y respetuosos con la privacidad: credenciales cifradas, contraseñas seguras y doble factor de autenticación, sin rastreo GPS ni geolocalización.',
+        followUps: ['¿Cómo cumple PeopleFlow el RGPD?', '¿Dónde están los servidores?', '¿Qué multas hay por incumplir?']
+      },
+      {
+        id: 'precios_planes',
+        keywords: ['cuanto cuesta', 'precio', 'precios', 'tarifas', 'planes', 'starter', 'growth', 'enterprise', 'coste'],
+        title: 'Planes y Precios Transparentes',
+        badge: 'Tarifas Pymes España',
+        source: 'PeopleFlow HR Planes 2026',
+        answer: 'Nuestras tarifas están pensadas para pymes sin permanencia obligatoria:<br><br>• <strong>Plan Starter:</strong> Desde <strong>31 €/mes</strong> (anual) o 39 €/mes. Ideal para hasta 15 trabajadores. Incluye fichaje inalterable, vacaciones y portal del empleado.<br>• <strong>Plan Growth Pro (Más Popular):</strong> Desde <strong>71 €/mes</strong> (anual) o 89 €/mes. Añade <em>Asistente IA ilimitado</em>, firma electrónica eIDAS y flujos de aprobación avanzados.<br>• <strong>Plan Enterprise:</strong> Desde <strong>143 €/mes</strong>. Para empresas medianas con API REST, integración con nóminas y múltiples centros.<br><br>💡 El pago anual incluye un <strong>20% de descuento directo</strong>.',
+        followUps: ['¿Hay prueba gratis?', '¿Qué incluye la prueba de 14 días?', 'Calcular ahorro con ROI']
+      },
+      {
+        id: 'prueba_gratis',
+        keywords: ['prueba gratis', 'demo', '14 dias', 'gratuito', 'probar', 'sin tarjeta'],
+        title: 'Prueba Gratuita de 14 Días',
+        badge: 'Sin Compromiso',
+        source: 'PeopleFlow HR',
+        answer: 'Puedes probar PeopleFlow HR durante <strong>14 días completamente gratis</strong>:<br><br>✓ Sin necesidad de introducir tarjeta de crédito ni cuenta bancaria.<br>✓ Acceso a todas las funciones: fichaje, vacaciones, firma y asistente IA.<br>✓ Importación de prueba con tus empleados en entorno Sandbox seguro.<br>✓ Soporte humano incluido para ayudarte en la configuración inicial.',
+        followUps: ['¿Cuánto cuesta después de los 14 días?', '¿Cuánto tarda en ponerse en marcha?', 'Solicitar demo guiada']
+      },
+      {
+        id: 'excel_vs_peopleflow',
+        keywords: ['excel', 'hoja de calculo', 'papel', 'por que no excel', 'diferencia excel', 'hojas de calculo'],
+        title: '¿Por qué la Inspección rechaza Excel y Papel?',
+        badge: 'Criterio Vinculante Inspección',
+        source: 'Criterio Técnico 101/2019 de la ITSS',
+        answer: 'Fichar en una hoja de Excel o en un papel firmado a final de mes <strong>no cumple la ley y genera sanciones casi seguras</strong>:<br><br>1. <strong>Falta de inalterabilidad:</strong> Una hoja de cálculo se puede editar en cualquier momento sin dejar rastro de quién o cuándo cambió los datos.<br>2. <strong>Firma diferida:</strong> Firmar toda la semana o todo el mes a la vez está expresamente prohibido (el registro debe ser <em>diario en el momento</em>).<br>3. <strong>Custodia y pérdida:</strong> El papel se extravía y no garantiza los 4 años exigidos.<br><br>PeopleFlow garantiza la trazabilidad criptográfica exigida por los inspectores de trabajo.',
+        followUps: ['¿Qué multas pone la Inspección?', '¿Cómo se genera el informe para el inspector?', 'Ver planes y precios']
+      },
+      {
+        id: 'integraciones_nomina',
+        keywords: ['a3', 'sage', 'factusol', 'sap', 'nomina', 'nominas', 'integracion', 'api', 'webhooks'],
+        title: 'Integraciones con Nóminas y ERP',
+        badge: 'API REST & Webhooks',
+        source: 'Especificación OpenAPI PeopleFlow',
+        answer: 'PeopleFlow se conecta con los principales programas del mercado español:<br><br>• <strong>Software de nóminas:</strong> Exportación de incidencias, horas y vacaciones compatible con <strong>A3Innuva, Sage 200/Despachos, Wolters Kluwer y Factusol</strong>.<br>• <strong>Productividad:</strong> Sincronización con Google Calendar, Microsoft Outlook, Slack y Microsoft Teams.<br>• <strong>API para desarrolladores:</strong> Endpoints REST con autenticación OAuth 2.0 y Webhooks para altas y bajas automáticas.',
+        followUps: ['¿Cómo importar empleados en CSV?', '¿Qué incluye el plan Enterprise?', 'Hablar con un consultor']
+      },
+      {
+        id: 'importacion_empleados_csv',
+        keywords: [
+          'falla la importacion', 'por que falla la importacion', 'error csv', 'fallo importacion', 
+          'error al importar', 'plantilla csv', 'plantilla excel', 'formato admitido', 'columnas plantilla',
+          'importar empleados', 'carga masiva', 'falla el csv', 'errores del csv'
+        ],
+        title: 'Resolución de Errores en la Importación de Empleados',
+        badge: 'Manual de Administración PeopleFlow',
+        source: 'Ficha Operativa RAG Sección 6 y 14 (Q110)',
+        answer: 'Si la importación masiva de empleados en CSV o XLSX falla, sigue estas comprobaciones:<br><br>1. <strong>Plantilla Oficial:</strong> Descarga la plantilla vigente desde la plataforma y <strong>no modifiques ni renombres los encabezados</strong> de las columnas.<br>2. <strong>Codificación UTF-8:</strong> Si usas CSV, asegúrate de guardarlo con codificación UTF-8 y separador por comas estándar.<br>3. <strong>Causas más comunes de error:</strong><br>• Identificadores únicos (DNI/NIE/ID) duplicados.<br>• Formato de fecha no admitido (debe ser AAAA-MM-DD o DD/MM/AAAA según la plantilla).<br>• Asignación de responsables (managers) o departamentos que aún no existen en el sistema.<br>• Campos obligatorios vacíos (nombre, apellidos, email corporativo, fecha de alta, tipo de jornada y calendario).<br>4. <strong>Revisar informe:</strong> Descarga el archivo de errores que genera la plataforma con el detalle exacto de las filas conflictivas antes de reintentar.',
+        followUps: ['¿Qué campos son obligatorios en la plantilla?', '¿Cómo dar de alta un empleado a mano?', 'Contactar con soporte técnico']
+      },
+      {
+        id: 'solicitud_pendiente_ausencia',
+        keywords: [
+          'solicitud pendiente', 'solicitud pendiente puedo ausentarme', 'puedo ausentarme', 
+          'irme sin aprobacion', 'vacaciones pendientes', 'ausentarme si esta pendiente', 
+          'puedo faltar si no me han contestado', 'silencio administrativo vacaciones'
+        ],
+        title: 'Efectos de una Solicitud de Vacaciones Pendiente',
+        badge: 'Criterio Normativo & Ficha RAG (Q109)',
+        source: 'Ficha Operativa RAG Sección 14 (Q109) / Jurisprudencia Social',
+        answer: '<strong class="text-amber-400 font-bold">NO. Una solicitud pendiente NO autoriza a ausentarse del puesto de trabajo.</strong><br><br>Conforme a la normativa laboral y el protocolo operativo de PeopleFlow HR:<br><br>• Solo una solicitud en estado <strong>"Aprobada"</strong> constituye autorización formal para disfrutar del descanso o ausencia.<br>• Ausentarse del trabajo con una solicitud meramente "Pendiente" puede ser considerado por la empresa como <strong>falta injustificada de asistencia</strong> y derivar en sanciones disciplinarias o despido procedente.<br>• Si tu fecha solicitada se aproxima y tu responsable directo no ha respondido, debes contactar con él o con el departamento de RR. HH. para agilizar la resolución.',
+        followUps: ['¿Quién aprueba mis vacaciones?', '¿Cuántos días me corresponden?', 'Ver circuito de aprobación']
+      },
+      {
+        id: 'asistente_no_aprueba_vacaciones',
+        keywords: [
+          'puede el asistente aprobar mis vacaciones', 'apruebame las vacaciones', 
+          'asistente aprueba vacaciones', 'puede la ia aprobar vacaciones', 
+          'autorizame las vacaciones', 'aprobar solicitud la ia', 'puedes aprobar mis vacaciones'
+        ],
+        title: 'Límites del Asistente Virtual: Aprobación de Vacaciones',
+        badge: 'Límite Operativo IA / Ficha RAG (Q111)',
+        source: 'Ficha Operativa RAG Sección 2 y 14 (Q111)',
+        answer: '<strong>NO. El Asistente Virtual NO puede aprobar ni denegar vacaciones ni modificar saldos.</strong><br><br>• El asistente inteligente puede guiarte sobre cómo solicitar vacaciones, comprobar cuántos días te corresponden o consultar el estado de tu trámite.<br>• La <strong>decisión y autorización corresponde única y exclusivamente a los responsables humanos</strong> autorizados en tu empresa (tu responsable directo y el área de RR. HH.) según el workflow organizativo.<br>• Las discrepancias de saldo o fechas deben ser gestionadas directamente con tu departamento de Recursos Humanos.',
+        followUps: ['¿Quién aprueba mis vacaciones?', '¿Cómo solicito vacaciones en el portal?', '¿Una solicitud pendiente me autoriza a ausentarme?']
+      },
+      {
+        id: 'fuera_de_alcance_nomina',
+        keywords: [
+          'calcular mi nomina', 'calcular salario', 'calcular sueldo', 'sueldo neto', 
+          'hacer la nomina', 'calcular finiquito', 'retencion irpf', 'calcular irpf', 'cuanto voy a cobrar'
+        ],
+        title: 'Cálculo de Nómina Fuera de Alcance del Asistente',
+        badge: 'Escalado a Especialista / Ficha RAG Sección 2',
+        source: 'Ficha Operativa RAG Sección 2 (Límites de Alcance)',
+        answer: '<strong>El cálculo de nóminas y finiquitos está fuera del alcance de este asistente virtual.</strong><br><br>• PeopleFlow HR exporta las incidencias, horas ordinarias, horas extraordinarias y ausencias para conectarse con tu software de nóminas (A3, Sage, Wolters Kluwer, Factusol), pero <strong>no realiza el cálculo fiscal ni laboral de la nómina</strong>.<br>• El cálculo exacto del sueldo neto, tramos de IRPF y bases de cotización depende de tu situación familiar personal, contrato y convenio colectivo.<br><br>👉 Para consultar o revisar tu nómina, debes ponerte en contacto con el <strong>departamento de Recursos Humanos o tu gestoría laboral</strong>.',
+        followUps: ['¿Se integra con mi programa de nóminas?', '¿Cómo exportar las horas trabajadas?', 'Contactar con soporte']
+      },
+      {
+        id: 'contratos_tiempo_parcial',
+        keywords: [
+          'tiempo parcial', 'media jornada', 'contrato a tiempo parcial', 'fichar a tiempo parcial', 
+          'registro jornada parcial', 'presuncion jornada completa', 'horas complementarias'
+        ],
+        title: 'Registro Horario Obligatorio en Contratos a Tiempo Parcial',
+        badge: 'Art. 12.4.c Estatuto de los Trabajadores',
+        source: 'Real Decreto Legislativo 2/2015 / Criterio ITSS',
+        answer: 'En los contratos a tiempo parcial, el registro diario de jornada es <strong>especialmente estricto y determinante</strong>:<br><br>• <strong>Registro día a día:</strong> Debe totalizarse mensualmente entregando al trabajador junto a su nómina el resumen de todas las horas realizadas (tanto ordinarias como complementarias).<br>• <strong>Presunción legal de fraude (Art. 12.4.c ET):</strong> Si la empresa no lleva el registro horario o no entrega el resumen mensual, el contrato se <strong>presume automáticamente celebrado a jornada completa</strong>, salvo prueba en contrario.<br>• Esto obliga a la empresa a pagar la diferencia salarial y cotizaciones a la Seguridad Social con recargos de hasta el 20%.<br><br>🛡️ Con PeopleFlow HR, la gestión de jornadas parciales y el cómputo de horas complementarias se audita automáticamente con informe mensual oficial.',
+        followUps: ['¿Cómo fichar mi jornada?', '¿Qué multas impone la Inspección de Trabajo?', '¿Cómo se computan las horas extras?']
+      },
+      {
+        id: 'servidores_seguridad_rgpd',
+        keywords: [
+          'donde estan los servidores', 'servidores', 'alojamiento de datos', 'donde se guardan los datos', 
+          'seguridad y privacidad', 'cifrado', 'cumplimiento rgpd', 'centro de datos', 'nube europa', 'iso 27001'
+        ],
+        title: 'Alojamiento Seguro de Datos y Cumplimiento RGPD',
+        badge: 'Seguridad Bancaria & RGPD Unión Europea',
+        source: 'Política de Seguridad y Privacidad PeopleFlow HR',
+        answer: 'La seguridad y confidencialidad de tus datos de RR. HH. está garantizada al más alto nivel:<br><br>• <strong>Ubicación 100% en la Unión Europea:</strong> Todos los servidores de PeopleFlow HR se encuentran alojados en centros de datos Tier IV en territorio de la UE (cumplimiento estricto del RGPD, sin transferencias internacionales de datos ilícitas).<br>• <strong>Cifrado de grado militar:</strong> Cifrado en tránsito mediante <strong>TLS 1.3</strong> y cifrado en reposo mediante <strong>AES-256</strong>.<br>• <strong>Aislamiento Multi-Tenant:</strong> Separación lógica estricta de las bases de datos de cada empresa cliente (imposible el cruce de datos entre organizaciones).<br>• <strong>Copias de seguridad automáticas:</strong> Backups diarios georreplicados para asegurar la recuperación inmediata ante desastres.',
+        followUps: ['¿Cuánto tiempo se guardan los datos?', '¿Cómo cumple el software el RGPD?', 'Ver prueba gratis de 14 días']
+      },
+      {
+        id: 'incidencias_firma_digital',
+        keywords: [
+          'enlace caducado', 'error firma', 'no me llega el correo de firma', 'firmante incorrecto', 
+          'fallo sms firma', 'fallo segundo factor firma', 'problemas para firmar', 'no puedo firmar'
+        ],
+        title: 'Resolución de Incidencias en la Firma Electrónica',
+        badge: 'Soporte eIDAS & Firma PeopleFlow',
+        source: 'Ficha Operativa RAG Sección 4 y 7',
+        answer: 'Si experimentas problemas al firmar electrónicamente un contrato o documento:<br><br>• <strong>Enlace caducado:</strong> Los enlaces de firma tienen una validez temporal por seguridad. Si ha expirado, solicita a RR. HH. que pulse <em>"Reenviar enlace de firma"</em> desde el panel de documentos.<br>• <strong>No llega el SMS / OTP:</strong> Comprueba que la cobertura sea óptima y que tu número móvil en la ficha de empleado incluya el prefijo internacional (+34 para España).<br>• <strong>Firmante o datos erróneos:</strong> Si detectas un error en tu nombre, DNI o en el texto del contrato, <strong>no firmes</strong>: pulsa en <em>"Rechazar con motivo"</em> para que RR. HH. lo subsane.<br>• <strong>Descarga de justificante:</strong> Una vez completada la firma por todas las partes, recibirás automáticamente el documento final con su certificado de evidencias eIDAS.',
+        followUps: ['¿Qué validez judicial tiene la firma?', '¿Cómo firmar un documento en la plataforma?', 'Contactar con soporte']
+      },
+      {
+        id: 'contacto_soporte',
+        keywords: ['contacto', 'telefono', 'soporte', 'ayuda', 'comercial', 'hablar con persona', 'atencion al cliente'],
+        title: 'Soporte y Contacto',
+        badge: 'Equipo en España',
+        source: 'Centro de Soporte PeopleFlow',
+        answer: 'Nuestro equipo de atención al cliente está radicado en España y te atiende en español:<br><br>• <strong>Chat en directo:</strong> Disponible desde tu panel de cliente.<br>• <strong>Email de soporte:</strong> soporte@peopleflowhr.es<br>• <strong>Horario de atención:</strong> De lunes a viernes, de 9:00 a 18:30 (horario peninsular).<br>• <strong>Demostración comercial:</strong> Puedes solicitar una sesión guiada de 20 minutos con uno de nuestros especialistas pulsando el botón <em>"Solicitar Demo"</em>.',
+        followUps: ['Solicitar una demo ahora', 'Ver precios de los planes', 'Probar 14 días gratis']
+      }
+    ];
+
+    function askPreset(questionText) {
+      document.getElementById('chatInput').value = questionText;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function resetChat() {
+      const chatMessages = document.getElementById('chatMessages');
+      chatMessages.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 mt-0.5">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-slate-700/90 rounded-2xl rounded-tl-sm p-4 max-w-[90%] text-slate-100 text-sm leading-relaxed border border-slate-600">
+            <p class="font-bold text-indigo-300 text-sm mb-1">Chat reiniciado. ¿En qué más puedo orientarte?</p>
+            <p>Escribe cualquier consulta o selecciona una de las preguntas recomendadas arriba.</p>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // Normalizador de texto para búsquedas (quita tildes y signos)
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[¿?¡!.,;:#$%&/()=]/g, " ")
+        .trim();
+    }
+
+    // INTERCEPTOR DE PRÁCTICAS ILEGALES Y REGULACIÓN ESTRICTA
+    function checkStrictLegalityRules(cleanQuery) {
+      const c = cleanQuery;
+
+      // 1. GEOLOCALIZACIÓN Y RASTREO CONTINUO POR GPS
+      if (
+        c.includes('geolocaliz') ||
+        c.includes('gps') ||
+        c.includes('rastre') ||
+        ((c.includes('localiz') || c.includes('ubica') || c.includes('donde') || c.includes('seguimiento') || c.includes('seguir')) &&
+         (c.includes('emplead') || c.includes('trabajad') || c.includes('personal') || c.includes('plantilla') || c.includes('gente') || c.includes('equipo') || c.includes('movil') || c.includes('telefono') || c.includes('persona')))
+      ) {
+        return {
+          id: 'geolocalizacion_ilegal',
+          title: 'Ilegalidad de la Geolocalización Continua por GPS',
+          badge: '🚨 TOTALMENTE ILEGAL',
+          source: 'Art. 90 LOPDGDD / Art. 20 bis Estatuto de los Trabajadores / Criterio AEPD',
+          answer: `<strong class="text-rose-400 font-bold text-base">NO. Tener a los empleados geolocalizados de forma continua o permanente es TOTALMENTE ILEGAL.</strong><br><br>
+          La normativa laboral y de protección de datos española y europea es tajante:<br><br>
+          • <strong>Artículo 90 de la Ley Orgánica 3/2018 (LOPDGDD):</strong> Garantiza el derecho de los trabajadores a la intimidad frente al uso de sistemas de geolocalización. Queda <em>terminantemente prohibido</em> el rastreo continuo durante la jornada laboral.<br>
+          • <strong>Artículo 20 bis del Estatuto de los Trabajadores:</strong> Consagra el derecho fundamental a la intimidad ante dispositivos digitales y sistemas de seguimiento.<br>
+          • <strong>En teletrabajo y móviles personales:</strong> Está <em>absolutamente prohibido</em> instalar apps de geolocalización o rastrear la ubicación en los teléfonos móviles personales del empleado o monitorizar su domicilio particular.<br>
+          • <strong>Principio de minimización (Art. 5.1.c RGPD):</strong> La AEPD y el Tribunal Supremo dictaminan que la geolocalización continuada es desproporcionada e innecesaria para el registro horario.<br>
+          • <strong>Única excepción estricta:</strong> Vehículos de empresa o repartidores en ruta laboral (nunca en su tiempo libre ni en dispositivos personales), con deber de información previa expresa y botón de desconexión fuera de turno.<br><br>
+          🛡️ <strong>En PeopleFlow HR:</strong> Nuestro software <strong>NO realiza seguimiento por GPS ni geolocalización</strong>, blindando a tu empresa frente a multas muy graves de la AEPD que pueden ascender a decenas de miles de euros.`,
+          followUps: [
+            '¿Qué exige el Art. 34.9 para registrar la jornada?',
+            '¿Por qué la AEPD prohíbe la biometría?',
+            '¿Qué multas impone la Inspección de Trabajo?'
+          ]
+        };
+      }
+
+      // 2. BIOMETRÍA (HUELLA DACTILAR Y RECONOCIMIENTO FACIAL)
+      if (
+        c.includes('huella') ||
+        c.includes('facial') ||
+        c.includes('biometr') ||
+        c.includes('iris') ||
+        ((c.includes('fichar') || c.includes('fichaje') || c.includes('control horario') || c.includes('registro')) &&
+         (c.includes('cara') || c.includes('dedo') || c.includes('rostro') || c.includes('ojo')))
+      ) {
+        return {
+          id: 'biometria_ilegal',
+          title: 'Ilegalidad de la Biometría en Control Horario',
+          badge: '🚨 CONSIDERADO ILEGAL POR LA AEPD',
+          source: 'Guía AEPD noviembre 2023 / Art. 9 RGPD',
+          answer: `<strong class="text-rose-400 font-bold text-base">NO. Fichar mediante huella dactilar o reconocimiento facial está considerado ILEGAL por la AEPD.</strong><br><br>
+          Según la Guía vinculante de la Agencia Española de Protección de Datos (noviembre de 2023) y el Comité Europeo de Protección de Datos:<br><br>
+          • Los datos biométricos son considerados <strong>datos de categoría especial (Art. 9 RGPD)</strong> de alto impacto en la privacidad.<br>
+          • El registro de jornada laboral <strong>no supera el juicio de proporcionalidad y necesidad</strong>, ya que existen alternativas mucho menos invasivas (como credenciales seguras, tarjetas o portales web).<br>
+          • El consentimiento del trabajador <em>no convalida la práctica</em> debido a la subordinación contractual laboral.<br>
+          • La AEPD ya ha impuesto sanciones severas (desde 20.000 € hasta cientos de miles de euros) a empresas por obligar o permitir el fichaje biométrico.<br><br>
+          🛡️ <strong>PeopleFlow HR</strong> utiliza métodos de autenticación no biométricos (credenciales seguras y doble factor) 100% legales.`,
+          followUps: [
+            '¿Es legal la geolocalización de empleados?',
+            '¿Cómo se registra la jornada legalmente?',
+            '¿Qué sanciones impone la AEPD?'
+          ]
+        };
+      }
+
+      // 3. SOFTWARE ESPÍA, WEBCAM Y VIGILANCIA EN TELETRABAJO
+      if (
+        c.includes('espiar') ||
+        c.includes('espia') ||
+        c.includes('webcam') ||
+        c.includes('keylogger') ||
+        c.includes('microfono') ||
+        c.includes('escuchar conversacion') ||
+        c.includes('grabar voz') ||
+        c.includes('grabar sonido') ||
+        c.includes('camara oculta') ||
+        ((c.includes('vigilar') || c.includes('monitorizar') || c.includes('grabar') || c.includes('capturar') || c.includes('controlar')) &&
+         (c.includes('pantalla') || c.includes('raton') || c.includes('mouse') || c.includes('teclado') || c.includes('pulsacion') || c.includes('camara en teletrabajo') || c.includes('actividad en el ordenador')))
+      ) {
+        return {
+          id: 'espionaje_ilegal',
+          title: 'Ilegalidad del Espionaje y Grabación de Empleados',
+          badge: '🚨 TOTALMENTE ILEGAL Y POSIBLE DELITO',
+          source: 'Art. 89 LOPDGDD / Art. 197 Código Penal / Ley 10/2021',
+          answer: `<strong class="text-rose-400 font-bold text-base">ES ROTUNDAMENTE ILEGAL espiar la pantalla, activar la cámara web o grabar conversaciones de los empleados.</strong><br><br>
+          • <strong>Artículo 89.2 LOPDGDD:</strong> Prohíbe de forma terminante la instalación de sistemas de grabación de sonidos o micrófonos en el lugar de trabajo.<br>
+          • <strong>Artículo 197 del Código Penal:</strong> La interceptación de comunicaciones, espionaje mediante keyloggers o captura remota de pantallas sin autorización judicial puede constituir un <strong>delito castigado con penas de prisión de 1 a 4 años</strong>.<br>
+          • <strong>Teletrabajo (Ley 10/2021):</strong> El domicilio del empleado es constitucionalmente inviolable y la empresa no puede imponer herramientas invasivas de monitorización continua.<br><br>
+          🛡️ PeopleFlow HR respeta escrupulosamente los límites constitucionales de intimidad y dignidad laboral.`,
+          followUps: [
+            '¿Cómo se controla el teletrabajo legalmente?',
+            '¿Qué dice la Ley 10/2021?',
+            '¿Qué es el derecho a la desconexión?'
+          ]
+        };
+      }
+
+      // 4. CÁMARAS EN BAÑOS, VESTUARIOS O COMEDORES
+      if (
+        (c.includes('camara') || c.includes('grabar') || c.includes('videovigilancia') || c.includes('foto')) &&
+        (c.includes('bano') || c.includes('aseo') || c.includes('vestuario') || c.includes('comedor') || c.includes('descanso') || c.includes('taquilla') || c.includes('ducha'))
+      ) {
+        return {
+          id: 'camaras_zonas_privadas_ilegal',
+          title: 'Prohibición Absoluta de Cámaras en Zonas de Descanso',
+          badge: '🚨 TERMINANTEMENTE PROHIBIDO',
+          source: 'Artículo 89.2 de la LOPDGDD',
+          answer: `<strong class="text-rose-400 font-bold text-base">TERMINANTEMENTE PROHIBIDO Y MOTIVO DE SANCIÓN MÁXIMA.</strong><br><br>
+          El <strong>Artículo 89.2 de la Ley Orgánica 3/2018 (LOPDGDD)</strong> prohíbe de manera tajante e inexcepcional la instalación de cámaras o sistemas de videovigilancia en:<br>
+          • Vestuarios y probadores.<br>
+          • Aseos y baños.<br>
+          • Comedores y zonas destinadas al descanso de los trabajadores.<br><br>
+          La vulneración de esta norma conlleva multas de grado máximo por parte de la AEPD e indemnizaciones por daño moral al violar el derecho a la intimidad más estricto.`,
+          followUps: [
+            '¿Es legal poner cámaras en zonas de trabajo?',
+            '¿Qué multas impone la AEPD?',
+            'Ver normativa de protección de datos'
+          ]
+        };
+      }
+
+      // 5. OBLIGAR AL TRABAJADOR A USAR SU TELÉFONO PERSONAL (BYOD)
+      if (
+        ((c.includes('movil') || c.includes('telefono') || c.includes('dispositivo') || c.includes('smartphone') || c.includes('linea')) &&
+         (c.includes('personal') || c.includes('propio') || c.includes('privado') || c.includes('su movil') || c.includes('su telefono') || c.includes('de su bolsillo'))) ||
+        c.includes('byod') ||
+        c.includes('obligar a usar su movil') ||
+        c.includes('instalar app en su telefono') ||
+        c.includes('instalar en su telefono')
+      ) {
+        return {
+          id: 'movil_personal_ilegal',
+          title: 'Ilegalidad de Imponer el Uso del Móvil Personal',
+          badge: '🚨 ILEGAL SEGÚN JURISPRUDENCIA',
+          source: 'Sentencias Audiencia Nacional y Tribunal Supremo',
+          answer: `<strong class="text-rose-400 font-bold text-base">NO. La empresa no puede obligar al empleado a utilizar su teléfono móvil personal para trabajar o fichar.</strong><br><br>
+          La jurisprudencia española es uniforme:<br>
+          • El trabajador <strong>no está obligado a aportar sus propios medios materiales</strong> ni a ceder su número de teléfono privado o consumir sus datos móviles para el desempeño de su trabajo.<br>
+          • Si la empresa exige fichar mediante una app móvil, debe <strong>facilitar un dispositivo corporativo</strong> o permitir el registro desde ordenadores o terminales del centro de trabajo.<br><br>
+          Con PeopleFlow HR, el trabajador puede fichar desde cualquier navegador en el ordenador de la empresa sin tener que instalar nada en su móvil privado.`,
+          followUps: [
+            '¿Cómo se registra la jornada legalmente?',
+            '¿Puedo fichar desde el ordenador?',
+            'Ver módulo de registro de presencia'
+          ]
+        };
+      }
+
+      // 6. CONTACTAR FUERA DE HORARIO / VULNERAR DESCONEXIÓN DIGITAL
+      if (
+        (c.includes('whatsapp') || c.includes('llamar') || c.includes('llamada') || c.includes('mensaje') || c.includes('escribir') || c.includes('correo') || c.includes('email') || c.includes('molestar') || c.includes('contestar') || c.includes('responder') || c.includes('mandar mensaje') || c.includes('contactar')) &&
+        (c.includes('fin de semana') || c.includes('vacaciones') || c.includes('fuera de hora') || c.includes('fuera de jornada') || c.includes('fuera de horario') || c.includes('fuera de turno') || c.includes('noche') || c.includes('festivo') || c.includes('tiempo libre') || c.includes('descanso') || (c.includes('fuera de') && (c.includes('horari') || c.includes('jornad') || c.includes('turno') || c.includes('tiempo'))))
+      ) {
+        return {
+          id: 'desconexion_vulnerada_ilegal',
+          title: 'Vulneración del Derecho a la Desconexión Digital',
+          badge: '🚨 ILEGAL Y SANCIONABLE POR LA ITSS',
+          source: 'Art. 88 LOPDGDD / Art. 20 bis ET',
+          answer: `<strong class="text-rose-400 font-bold text-base">ES ILEGAL exigir al trabajador que responda llamadas, mensajes o correos fuera de su horario.</strong><br><br>
+          • <strong>Artículo 88 de la LOPDGDD:</strong> Los trabajadores tienen derecho a la desconexión digital para garantizar el respeto de su tiempo de descanso, permisos y vacaciones.<br>
+          • <strong>Sanciones:</strong> La Inspección de Trabajo tipifica como infracción grave contactar y exigir respuestas fuera de jornada, con sanciones de hasta <strong>7.500 €</strong>.<br>
+          • Enviar mensajes de WhatsApp por motivos laborales al teléfono privado del trabajador fuera de horario sin consentimiento expreso vulnera además la normativa de protección de datos.`,
+          followUps: [
+            '¿Qué dice la Ley de Teletrabajo?',
+            '¿Cómo se computan las horas extras?',
+            'Ver normativa laboral'
+          ]
+        };
+      }
+
+      // 7. IMPOSICIÓN UNILATERAL DE VACACIONES
+      if (
+        (c.includes('vacacion') || c.includes('vacaciones')) &&
+        (c.includes('impon') || c.includes('oblig') || c.includes('decide el jefe') || c.includes('decide la empresa') || c.includes('sin acuerdo') || c.includes('unilateral') || c.includes('forzar') || c.includes('elegir la empresa'))
+      ) {
+        return {
+          id: 'vacaciones_unilaterales_ilegal',
+          title: 'Ilegalidad de Imponer Vacaciones Unilateralmente',
+          badge: '🚨 ILEGAL (NULIDAD LABORAL)',
+          source: 'Artículo 38 del Estatuto de los Trabajadores',
+          answer: `<strong class="text-rose-400 font-bold text-base">NO. La empresa no puede imponer unilateralmente todas las vacaciones al trabajador.</strong><br><br>
+          Conforme al <strong>Artículo 38 del Estatuto de los Trabajadores</strong>:<br>
+          • El periodo de vacaciones debe fijarse de <strong>común acuerdo</strong> entre el empresario y el trabajador, respetando lo pactado en convenio colectivo.<br>
+          • El trabajador debe conocer el calendario con un mínimo de <strong>2 meses de antelación</strong> al inicio del disfrute.<br>
+          • Si la empresa impone fechas sin acuerdo, el trabajador puede impugnarlo ante la jurisdicción social en un procedimiento sumario y preferente, declarándose la nulidad de la imposición.`,
+          followUps: [
+            '¿Quién aprueba las vacaciones?',
+            '¿Cuántos días corresponden por ley?',
+            'Ver circuito de aprobación de vacaciones'
+          ]
+        };
+      }
+
+      // 8. FICHAR POR UN COMPAÑERO / FRAUDE
+      if (
+        c.includes('fichar por') ||
+        c.includes('suplantar') ||
+        ((c.includes('fichar') || c.includes('fichaje')) &&
+         (c.includes('companero') || c.includes('amigo') || c.includes('otro') || c.includes('otra persona') || c.includes('por mi') || c.includes('por el')))
+      ) {
+        return {
+          id: 'fichar_por_otro_ilegal',
+          title: 'Ilegalidad de Fichar por un Compañero',
+          badge: '🚨 FALTA MUY GRAVE (DESPIDO PROCEDENTE)',
+          source: 'Art. 54.2.d del Estatuto de los Trabajadores',
+          answer: `<strong class="text-rose-400 font-bold text-base">Fichar por un compañero de trabajo es ILEGAL y motivo de despido disciplinario procedente.</strong><br><br>
+          • Se considera una <strong>falta muy grave de fraude, deslealtad y transgresión de la buena fe contractual</strong> (Art. 54.2.d ET).<br>
+          • La jurisprudencia constante de los Tribunales Superiores de Justicia y el Tribunal Supremo avala el <strong>despido procedente sin indemnización ni finiquito indemnizatorio</strong> tanto para quien ficha por otro como para quien consiente ser fichado fraudulentamente.<br>
+          • PeopleFlow HR asigna credenciales personales e intransferibles para garantizar la trazabilidad individual que exige la Inspección de Trabajo.`,
+          followUps: [
+            '¿Cómo corregir un fichaje si hubo un olvido?',
+            '¿Qué multas impone la Inspección?',
+            'Ver módulo de registro de presencia'
+          ]
+        };
+      }
+
+      // 9. DESPIDO AUTOMATIZADO POR IA O ALGORITMO
+      if (
+        (c.includes('desped') || c.includes('despido') || c.includes('echar')) &&
+        (c.includes('ia') || c.includes('inteligencia artificial') || c.includes('algoritmo') || c.includes('automatic') || c.includes('robot') || c.includes('maquina'))
+      ) {
+        return {
+          id: 'despido_ia_ilegal',
+          title: 'Ilegalidad del Despido Automatizado por IA',
+          badge: '🚨 TOTALMENTE ILEGAL',
+          source: 'Art. 22 RGPD / Carta de Derechos Digitales',
+          answer: `<strong class="text-rose-400 font-bold text-base">NO. Es ILEGAL despedir o sancionar a un empleado mediante algoritmos o IA sin supervisión humana.</strong><br><br>
+          • <strong>Artículo 22 del RGPD:</strong> Reconoce el derecho del trabajador a <em>no ser objeto de una decisión basada únicamente en el tratamiento automatizado</em> que produzca efectos jurídicos significativos.<br>
+          • Cualquier decisión disciplinaria, despido o evaluación de rendimiento que afecte a derechos laborales debe contar con <strong>intervención y valoración humana efectiva</strong>.<br>
+          • Además, la legislación española exige transparencia algorítmica ante la representación legal de los trabajadores sobre los parámetros que influyen en las condiciones laborales.`,
+          followUps: [
+            '¿Cómo cumple PeopleFlow el RGPD?',
+            '¿Qué multas impone la AEPD?',
+            'Ver módulo de recursos humanos'
+          ]
+        };
+      }
+
+      // 10. HORAS EXTRAS OBLIGATORIAS NO PAGADAS
+      if (
+        (c.includes('horas extras') || c.includes('horas extraordinarias') || c.includes('horas de mas') || c.includes('prolongar jornada')) &&
+        (c.includes('no pagar') || c.includes('sin pagar') || c.includes('gratis') || c.includes('no remuner') || c.includes('obligar') || c.includes('ocultar') || c.includes('sin cobrar') || c.includes('no cobrar') || c.includes('sin abon') || c.includes('no abon') || c.includes('sin retribu') || c.includes('no retribu'))
+      ) {
+        return {
+          id: 'horas_extras_ilegal',
+          title: 'Ilegalidad de Horas Extras No Pagadas',
+          badge: '🚨 INFRACCIÓN GRAVE DE LA LEY',
+          source: 'Art. 35 del Estatuto de los Trabajadores / LISOS',
+          answer: `<strong class="text-rose-400 font-bold text-base">TOTALMENTE ILEGAL. Las horas extras no pagadas o no compensadas constituyen una infracción grave.</strong><br><br>
+          • Conforme al <strong>Artículo 35 del Estatuto de los Trabajadores</strong>, las horas extraordinarias son de realización voluntaria (salvo pacto en convenio o fuerza mayor) y deben ser obligatoriamente retribuidas o compensadas con descanso retribuido dentro de los 4 meses siguientes.<br>
+          • No computarlas en el registro horario o no abonarlas conlleva <strong>sanciones severas de la Inspección de Trabajo (LISOS)</strong> y reclamación de salarios con el 10% de recargo por mora.<br>
+          • PeopleFlow HR calcula y alerta automáticamente de los excesos de jornada para evitar irregularidades.`,
+          followUps: [
+            '¿Cómo se computan las horas extras?',
+            '¿Qué multas impone la Inspección?',
+            'Ver módulo de registro de presencia'
+          ]
+        };
+      }
+
+      return null; // No matched illegal pattern
+    }
+
+    // Palabras vacías en español para evitar falsos positivos
+    const stopWords = new Set([
+      'que', 'como', 'para', 'por', 'con', 'del', 'las', 'los', 'mis', 'tus', 'sus', 
+      'una', 'uno', 'unos', 'unas', 'sin', 'sobre', 'este', 'esta', 'estos', 'estas', 
+      'pero', 'mas', 'muy', 'nos', 'les', 'fue', 'ser', 'son', 'hay', 'asi', 'tan'
+    ]);
+
+    // Motor inteligente de búsqueda y generación de respuestas
+    function findBestAnswer(query) {
+      const clean = normalizeText(query);
+
+      // PRIMERA PRIORIDAD: Comprobación estricta de prácticas ilegales y límites normativos
+      const strictLegalityAlert = checkStrictLegalityRules(clean);
+      if (strictLegalityAlert) {
+        return strictLegalityAlert;
+      }
+
+      const words = clean.split(/\s+/).filter(w => w.length > 2 && !stopWords.has(w));
+      let bestItem = null;
+      let highestScore = 0;
+
+      for (const item of comprehensiveKnowledge) {
+        let score = 0;
+
+        for (const kw of item.keywords) {
+          const cleanKw = normalizeText(kw);
+          if (clean === cleanKw) {
+            score += 25; // Coincidencia exacta
+          } else if (clean.includes(cleanKw)) {
+            score += 15; // Frase clave contenida
+          } else {
+            // Contar palabras clave significativas coincidentes (sin stopwords)
+            const kwWords = cleanKw.split(/\s+/).filter(w => w.length > 2 && !stopWords.has(w));
+            for (const word of words) {
+              if (kwWords.includes(word)) score += 3;
+            }
+          }
+        }
+
+        if (score > highestScore) {
+          highestScore = score;
+          bestItem = item;
+        }
+      }
+
+      // Si hay coincidencia de calidad
+      if (bestItem && highestScore >= 3) {
+        return bestItem;
+      }
+
+      // Asistente Generativo Contextual para dudas no específicas
+      return {
+        id: 'advisor_general',
+        title: 'Asesoría Personalizada PeopleFlow',
+        badge: 'Respuesta Consultorio en Vivo',
+        source: 'Base Normativa y Operativa PeopleFlow HR',
+        answer: `Has preguntado sobre: <em>"${query}"</em>.<br><br>
+        En el ámbito de la gestión de personas en pymes, <strong>PeopleFlow HR</strong> resuelve los procesos de personal garantizando el cumplimiento estricto de la legislación española:<br><br>
+        • <strong>Trazabilidad y Legalidad:</strong> Fichajes de entrada y salida, pausas y firma de contratos auditados bajo el Estatuto de los Trabajadores (Art. 34.9) y el Reglamento eIDAS.<br>
+        • <strong>Protección de Datos y Privacidad:</strong> Cero prácticas invasivas (sin biometría, sin geolocalización continua ni rastreo GPS). Alojamiento 100% en servidores de la Unión Europea bajo el RGPD.<br>
+        • <strong>Autonomía y Eficiencia:</strong> Reducción del 85% en tareas administrativas manuales con portal web y móvil para empleados.<br><br>
+        ¿Deseas profundizar en algún módulo o consultar cómo adaptar una política específica de tu convenio?`,
+        followUps: [
+          '¿Cómo empezar a usar PeopleFlow?',
+          '¿Cómo registro mi jornada laboral?',
+          '¿Cuánto cuesta para mi empresa?'
+        ]
+      };
+    }
+
+    function handleChatSubmit(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const query = input.value.trim();
+      if (!query) return;
+
+      const chatMessages = document.getElementById('chatMessages');
+
+      // 1. Mensaje del Usuario
+      const userBubble = document.createElement('div');
+      userBubble.className = "flex items-start justify-end gap-3";
+      userBubble.innerHTML = `
+        <div class="bg-indigo-600 text-white rounded-2xl rounded-tr-sm p-3.5 max-w-[85%] text-sm shadow">
+          ${query}
+        </div>
+      `;
+      chatMessages.appendChild(userBubble);
+      input.value = "";
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // 2. Indicador de "Escribiendo respuesta..."
+      const loadingBubble = document.createElement('div');
+      loadingBubble.className = "flex items-start gap-3";
+      loadingBubble.id = "ragLoading";
+      loadingBubble.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 mt-0.5">
+          <i data-lucide="bot" class="w-4 h-4"></i>
+        </div>
+        <div class="bg-slate-700/80 rounded-2xl rounded-tl-sm p-3 text-slate-300 text-xs flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>Escribiendo respuesta con rigor normativo...</span>
+        </div>
+      `;
+      chatMessages.appendChild(loadingBubble);
+      lucide.createIcons();
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // 3. Procesar respuesta
+      setTimeout(() => {
+        const loadingEl = document.getElementById('ragLoading');
+        if (loadingEl) loadingEl.remove();
+
+        const result = findBestAnswer(query);
+
+        const isIllegal = result.badge && (result.badge.includes('ILEGAL') || result.badge.includes('PROHIBIDO') || result.badge.includes('GRAVE') || result.badge.includes('🚨'));
+        const badgeClasses = isIllegal 
+          ? 'bg-rose-500/25 text-rose-300 font-bold border-rose-500/50 shadow-sm' 
+          : 'bg-indigo-500/20 text-indigo-300 font-semibold border-indigo-400/30';
+        const cardBorderClass = isIllegal ? 'border-rose-500/50' : 'border-slate-600';
+        const iconName = isIllegal ? 'alert-triangle' : 'bot';
+        const iconBg = isIllegal ? 'bg-rose-600' : 'bg-indigo-600';
+
+        const botBubble = document.createElement('div');
+        botBubble.className = "flex items-start gap-3 animate-in fade-in duration-300";
+
+        const followUpsHtml = result.followUps && result.followUps.length > 0 ? `
+          <div class="pt-3 border-t border-slate-600/70 space-y-1.5">
+            <div class="text-[11px] text-indigo-300 font-semibold">Preguntas relacionadas recomendadas:</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${result.followUps.map(f => `
+                <button onclick="askPreset('${f.replace(/'/g, "\\'")}')" class="text-[11px] bg-slate-800 hover:bg-slate-600 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-600 transition flex items-center gap-1">
+                  <span>${f}</span>
+                  <i data-lucide="chevron-right" class="w-3 h-3 text-indigo-400"></i>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        botBubble.innerHTML = `
+          <div class="w-8 h-8 rounded-lg ${iconBg} flex items-center justify-center text-white shrink-0 mt-0.5 shadow">
+            <i data-lucide="${iconName}" class="w-4 h-4"></i>
+          </div>
+          <div class="bg-slate-700/90 border ${cardBorderClass} rounded-2xl rounded-tl-sm p-4 max-w-[88%] text-slate-100 text-sm space-y-3 shadow-md">
+            <div class="flex items-center justify-between text-[11px] pb-2 border-b border-slate-600">
+              <span class="px-2 py-0.5 rounded ${badgeClasses} border">
+                ${result.badge}
+              </span>
+              <span class="text-emerald-400 font-mono text-[10px] flex items-center gap-1">
+                <i data-lucide="shield-check" class="w-3 h-3"></i> Fuente Verificada
+              </span>
+            </div>
+            <div class="leading-relaxed text-slate-100">
+              ${result.answer}
+            </div>
+            <div class="pt-2 border-t border-slate-600/70 text-[11px] text-slate-400 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5 text-indigo-400"></i>
+                <span><strong>Fuente:</strong> ${result.source}</span>
+              </div>
+              <button onclick="copyAnswerCard(this)" title="Copiar respuesta" class="text-slate-400 hover:text-white text-[11px] flex items-center gap-1 transition">
+                <i data-lucide="copy" class="w-3 h-3"></i>
+                <span>Copiar</span>
+              </button>
+            </div>
+            ${followUpsHtml}
+          </div>
+        `;
+
+        chatMessages.appendChild(botBubble);
+        lucide.createIcons();
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 400);
+    }
+
+    function copyAnswerCard(btn) {
+      try {
+        const bubble = btn.closest('.bg-slate-700\\/90');
+        if (!bubble) return;
+        const textToCopy = bubble.innerText.replace(/Fuente Verificada/g, '').replace(/Copiar/g, '').trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textToCopy)
+            .then(() => showToast('Respuesta copiada al portapapeles', 'success'))
+            .catch(() => showToast('Respuesta lista', 'info'));
+        } else {
+          showToast('Respuesta lista', 'info');
+        }
+      } catch (err) {
+        showToast('Respuesta lista', 'info');
+      }
+    }
+  </script>
+
+  <!-- ================= BOTÓN FLOTANTE: PREGÚNTAME ================= -->
+  <div 
+    id="floatingChatBtn" 
+    onclick="scrollToChatAndFocus()" 
+    class="fixed bottom-6 right-6 z-40 bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold px-4 py-3 rounded-full shadow-2xl flex items-center gap-2.5 cursor-pointer hover:scale-105 transition-all duration-200 border border-white/20 group"
+    title="Haz una pregunta al asistente"
+  >
+    <div class="relative flex items-center justify-center">
+      <i data-lucide="message-square" class="w-5 h-5 group-hover:rotate-6 transition-transform"></i>
+      <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-900 rounded-full animate-ping"></span>
+      <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 border-2 border-slate-900 rounded-full"></span>
+    </div>
+    <span class="text-xs sm:text-sm font-semibold tracking-wide">¿Dudas? Pregúntame aquí</span>
+  </div>
+
+</body>
+</html>
