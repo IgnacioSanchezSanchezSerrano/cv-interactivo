@@ -19,7 +19,7 @@
    - ⚡ **`habilidades.mp4` — Liderazgo & Competencias:** Habilidades blandas, dinamización de grupos y resiliencia bajo presión.
 
 3. **Asistente Virtual IA con Google Gemini:**
-   - Integración directa con la API REST v1beta de **Google AI Studio** (`gemini-2.5-flash` / `gemini-1.5-flash`).
+   - Integración directa con la API REST v1beta de **Google AI Studio** (`gemini-3.8-flash` / `gemini-2.5-flash`).
    - **System Instruction detallado:** Entrenado exclusivamente con el currículum y trayectoria de Ignacio, con guardrails que declinan responder temas ajenos a su perfil.
    - **Sugerencias rápidas:** Chips de preguntas frecuentes para explorar su experiencia en 1 clic.
 
@@ -37,7 +37,7 @@
 
 - **HTML5 Semántico & CSS3 Moderno:** Variables CSS, Glassmorphism, diseño responsivo (*Mobile-first*) y estilos optimizados para impresión (`@media print`).
 - **Vanilla JavaScript:** Gestión de estado, reproductor HTML5, almacenamiento local y peticiones asíncronas (`fetch`).
-- **Google Gemini REST API:** Modelos `gemini-2.5-flash` y `gemini-1.5-flash`.
+- **Google Gemini REST API:** Modelos `gemini-3.8-flash`, `gemini-2.5-flash` y `gemini-2.0-flash`.
 - **Google Fonts:** *Space Grotesk*, *Plus Jakarta Sans* y *JetBrains Mono*.
 
 ---

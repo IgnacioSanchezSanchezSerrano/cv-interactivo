@@ -1637,7 +1637,7 @@
         <div class="chat-header-actions">
           <!-- Selector de Modelo -->
           <div class="model-selector-chip" id="modelSelectorPill" title="Modelo Gemini actual">
-            <span id="currentModelLabel">gemini-2.5-flash</span>
+            <span id="currentModelLabel">gemini-3.8-flash</span>
           </div>
 
           <!-- Estado de la clave API -->
@@ -1853,8 +1853,8 @@
         <div class="form-group">
           <label for="modelSelect" class="form-label">Modelo Gemini:</label>
           <select id="modelSelect" class="form-select">
-            <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Recomendado: ultra rápido y razonamiento)</option>
-            <option value="gemini-1.5-flash">gemini-1.5-flash (Alta estabilidad y velocidad)</option>
+            <option value="gemini-3.8-flash" selected>gemini-3.8-flash (Gemini 3.8 Flash - Recomendado)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Alta velocidad y razonamiento)</option>
             <option value="gemini-2.0-flash">gemini-2.0-flash (Generación Flash 2.0)</option>
           </select>
         </div>
@@ -2010,7 +2010,9 @@ Usa un tono seguro, empático y estructurado en párrafos legibles con viñetas 
       }
 
       function getSelectedModel() {
-        return localStorage.getItem(STORAGE_MODEL) || 'gemini-2.5-flash';
+        const stored = localStorage.getItem(STORAGE_MODEL);
+        if (stored === 'gemini-1.5-flash') return 'gemini-3.8-flash';
+        return stored || 'gemini-3.8-flash';
       }
 
       function updateStatusUI() {
