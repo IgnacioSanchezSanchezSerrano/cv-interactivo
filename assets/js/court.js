@@ -58,18 +58,30 @@ class CourtEngine {
     }));
   }
 
-  handleResize() {
-    window.addEventListener('resize', () => {
-      if (!this.canvas) return;
-      this.width = this.canvas.width = this.canvas.offsetWidth;
-      this.height = this.canvas.height = this.canvas.offsetHeight;
-      if (this.zones.length > 0) {
-        this.zones.forEach(z => {
-          z.pixelX = (z.coordenadas.x / 100) * this.width;
-          z.pixelY = (z.coordenadas.y / 100) * this.height;
-        });
-      }
+  resize() {
+    if (!this.canvas) return;
+    const newW = this.canvas.offsetWidth;
+    const newH = this.canvas.offsetHeight;
+    if (!newW || !newH) return;
+    this.width = this.canvas.width = newW;
+    this.height = this.canvas.height = newH;
+    this.balls.forEach(b => {
+      if (b.x <= b.radius || b.x >= this.width - b.radius) b.x = this.width * 0.5;
+      if (b.y <= b.radius || b.y >= this.height - b.radius) b.y = this.height * 0.72;
     });
+    if (this.zones.length > 0) {
+      this.zones.forEach(z => {
+        z.pixelX = (z.coordenadas.x / 100) * this.width;
+        z.pixelY = (z.coordenadas.y / 100) * this.height;
+      });
+    }
+  }
+
+  handleResize() {
+    window.addEventListener('resize', () => this.resize());
+    if (typeof ResizeObserver !== 'undefined' && this.canvas) {
+      new ResizeObserver(() => this.resize()).observe(this.canvas);
+    }
   }
 
   setupEvents() {

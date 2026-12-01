@@ -9,18 +9,19 @@
         "telefono": "+34 618079304",
         "email": "ssnachetess@gmail.com",
         "linkedin": "[COMPLETAR: Enlace a LinkedIn]",
-        "linkedin_url": "https://linkedin.com",
-        "github": "[COMPLETAR: Enlace a GitHub / Portfolio]",
+        "linkedin_url": "",
+        "github": "github.com/IgnacioSanchezSanchezSerrano",
+        "github_url": "https://github.com/IgnacioSanchezSanchezSerrano",
         "ubicacion": "Madrid, España",
         "disponibilidad": "Incorporación según convenio / prácticas [COMPLETAR]"
       },
-      "foto": "assets/img/profile.jpg"
+      "foto": "assets/img/profile.png"
     },
     "capacidades": [
       {
         "id": "data-ai-business",
         "pista_zona": "bandeja",
-        "coordenadas": { "x": 75, "y": 35 },
+        "coordenadas": { "x": 80, "y": 46 },
         "icono": "cpu",
         "titulo": "Traducir datos complejos e IA en soluciones de negocio reales",
         "pregunta_problema": "¿Necesitas a alguien que entienda de datos e Inteligencia Artificial pero que hable el lenguaje de negocio?",
@@ -68,7 +69,7 @@
       {
         "id": "leadership-coaching-communication",
         "pista_zona": "red_der",
-        "coordenadas": { "x": 75, "y": 18 },
+        "coordenadas": { "x": 74, "y": 15 },
         "icono": "users",
         "titulo": "Liderar personas, comunicar conceptos complejos y mantener la energía alta",
         "pregunta_problema": "¿Necesitas a alguien que no solo trabaje con pantallas, sino que sepa conectar con clientes, motivar y comunicar con claridad?",
@@ -294,18 +295,19 @@
         "telefono": "+34 618079304",
         "email": "ssnachetess@gmail.com",
         "linkedin": "[COMPLETAR: Enlace a LinkedIn]",
-        "linkedin_url": "https://linkedin.com",
-        "github": "[COMPLETAR: Enlace a GitHub / Portfolio]",
+        "linkedin_url": "",
+        "github": "github.com/IgnacioSanchezSanchezSerrano",
+        "github_url": "https://github.com/IgnacioSanchezSanchezSerrano",
         "ubicacion": "Madrid, Spain",
         "disponibilidad": "Internship agreement / immediate availability [COMPLETAR]"
       },
-      "foto": "assets/img/profile.jpg"
+      "foto": "assets/img/profile.png"
     },
     "capacidades": [
       {
         "id": "data-ai-business",
         "pista_zona": "bandeja",
-        "coordenadas": { "x": 75, "y": 35 },
+        "coordenadas": { "x": 80, "y": 46 },
         "icono": "cpu",
         "titulo": "Translate complex data and AI into real business solutions",
         "pregunta_problema": "Do you need someone who masters Data and AI but also speaks the language of business?",
@@ -353,7 +355,7 @@
       {
         "id": "leadership-coaching-communication",
         "pista_zona": "red_der",
-        "coordenadas": { "x": 75, "y": 18 },
+        "coordenadas": { "x": 74, "y": 15 },
         "icono": "users",
         "titulo": "Lead people, communicate complex ideas, and elevate team energy",
         "pregunta_problema": "Do you need someone who doesn't just stare at monitors, but connects with clients and motivates teams?",
